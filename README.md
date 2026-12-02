@@ -58,18 +58,23 @@ All copy is in `src/content/<locale>/`. Components hold no text.
 - `site.ts`: menu, footer, form labels, shared labels.
 - `pages/<name>.ts`: one file per page.
 - `sample.ts`: the invented example company behind every product view. Do not change the figures.
-- `team.ts`: the people on Chi siamo, Contatti and the homepage.
+- `team.ts`: the people on Chi siamo, Contatti and the homepage. `showOn` sets the site for each person (Nicoletta on loscovo.it, David on scovo.io).
 - `faq.ts`: the homepage FAQ and the pricing FAQ.
 - `src/data/social.json`: LinkedIn and YouTube, shared by both sites. Add a channel there and draw its icon in `src/components/Icon.astro`.
 
 Change the text between the quotes, save, and the page reloads. Keep the Italian and English files in step: same keys, separate wording. No em dashes.
+
+## Glossary and features page
+
+- **Glossary:** `src/content/<locale>/pages/glossary.ts`. Each term has a short text, a long text and "Perché conta". The page publishes a `DefinedTermSet` in JSON-LD.
+- **Features page:** published without prices. The rows come from `featureGroups` in `plans.ts`; a row with `published: false` stays in the file and is not shown.
 
 ## Descriptor, call to action and the trial
 
 - **Descriptor**: `descriptor` in `src/content/<locale>/site.ts` ("Visibilità sull'AI per imprenditori di PMI B2B" / "AI Visibility for B2B SME Leaders"). It feeds the label above the homepage headline, the footer, the homepage title and description, the JSON-LD and `llms.txt`. Change it there only.
 - **Call to action**: `ctaLabel` in `site.ts` ("Richiedi una demo" / "Book a demo"). Every orange button and the form heading read it. The form is at `#demo`; an empty `#prova` target just before it keeps older links working.
 - **SEO data**: `seo` in `site.ts` holds the JSON-LD keywords and audience, and the first line of `llms.txt`. "GEO" appears only there and in the glossary on Come misuriamo, never as a headline or a button.
-- **The 14-day trial** is an entry offer, not what SCOVO is. It appears only in the trial block of the pricing page (`trialOffer` in `plans.ts`). `tests/no-trial.test.mjs` fails if any published page or `llms.txt` mentions it ("prova", "trial", "14 giorni", "carta di credito" and their English forms).
+- **The 14-day trial** is an entry offer, not what SCOVO is. It appears only on the pricing page (hidden) and as one row on the features page. `tests/no-trial.test.mjs` fails if any published page or `llms.txt` mentions it ("prova", "trial", "14 giorni", "carta di credito" and their English forms).
 
 ## Edit plans and feature rows
 
@@ -109,7 +114,7 @@ When Prezzi is published and every price is a number, price data is added to the
 Every build fails if:
 
 - a published page holds a `TBC` value in its content file (the TBC guard, above);
-- any built file contains "ctrlpost", in any letter case. SCOVO stands alone on the site. Repository documents may still mention it.
+- "ctrlpost" (any letter case) appears anywhere outside a page's `<footer>`. The parent line "un prodotto ctrlpost" belongs in the footer only (2 Dec 2026). Repository documents may mention it.
 
 A **production build** (Cloudflare building `main`, or `SCOVO_PRODUCTION=1` locally) also fails if a published page shows "TODO" or "TBC" anywhere in its text. Preview builds still show them, as grey chips and boxes, so work in progress can be reviewed. The error lists each page and the text around each marker.
 
@@ -117,7 +122,7 @@ The checks are in `integrations/dist-checks.mjs`.
 
 ## Footer
 
-The footer is a dark band (`--footer-bg` in `src/styles/global.css`, charcoal; set it to `#000000` for black). On windows at least 768 px wide and 700 px tall it stays pinned at the bottom and the page slides up to uncover it. This is CSS only: see `.site-footer` and `.site-main` in `global.css`. On smaller windows, in print, and while a footer link has keyboard focus, the footer is in normal flow. Do not put `overflow: hidden` on `<main>` or any of its ancestors: it breaks the sticky header row on the features page.
+The footer is a dark band (`--footer-bg` in `src/styles/global.css`, charcoal; set it to `#000000` for black). On windows at least 1024 px wide and 700 px tall (or 768 px wide and 800 px tall, where the footer is taller) it stays pinned at the bottom and the page slides up to uncover it. This is CSS only: see `.site-footer` and `.site-main` in `global.css`. On smaller windows, in print, and while a footer link has keyboard focus, the footer is in normal flow. Do not put `overflow: hidden` on `<main>` or any of its ancestors: it breaks the sticky header row on the features page.
 
 The company details line appears only when `footer.company` in `site.ts` has the name, address and VAT number all filled in.
 

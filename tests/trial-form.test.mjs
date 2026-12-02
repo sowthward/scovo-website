@@ -1,7 +1,7 @@
 // Tests for the demo request form function at /api/prova: validation, honeypot, email content and responses.
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseTrialRequest, buildEmail } from '../src/lib/trial-request.ts';
+import { parseTrialRequest, buildEmail, isValidVat, checkField } from '../src/lib/trial-request.ts';
 import { onRequestPost, onRequest } from '../functions/api/prova.ts';
 
 const valid = { locale: 'it', name: 'Mario Rossi', company: 'Officina Esempio S.r.l.', website: 'officinaesempio.it', email: 'mario@officinaesempio.it', source: 'LinkedIn', message: '', privacy: 'yes', fax: '' };
@@ -17,10 +17,30 @@ test('the honeypot marks the request as spam', () => {
   assert.equal(parseTrialRequest({ ...valid, fax: '123' }).kind, 'spam');
 });
 
+test('VAT number: optional, Italian 11 digits or an EU number with its country prefix', () => {
+  for (const ok of ['01234567890', 'IT01234567890', 'it 012 345 678 90', 'DE123456789', 'FR12345678901', 'EL123456789', 'ESX1234567X']) assert.ok(isValidVat(ok), ok);
+  for (const bad of ['1234', 'IT1234567890', 'US123456789', 'XX123', 'DE1']) assert.ok(!isValidVat(bad), bad);
+  assert.equal(checkField('vat', ''), null, 'empty is fine');
+  assert.equal(checkField('vat', 'IT123'), 'vat');
+});
+
+test('role and "how did you hear about us" are optional', () => {
+  const res = parseTrialRequest({ ...valid, source: '', role: '' });
+  assert.equal(res.kind, 'ok');
+  assert.equal(parseTrialRequest({ ...valid, role: 'Titolare o socio', vat: 'IT01234567890' }).data.vat, 'IT01234567890');
+});
+
+test('the function rejects a badly formatted VAT number with the field name', () => {
+  const res = parseTrialRequest({ ...valid, vat: '123' });
+  assert.equal(res.kind, 'invalid');
+  assert.deepEqual(res.errors, { vat: 'vat' });
+});
+
 test('missing fields, a bad email and an unticked privacy box are rejected', () => {
   const res = parseTrialRequest({ ...valid, name: ' ', email: 'not-an-email', privacy: '' });
   assert.equal(res.kind, 'invalid');
   assert.deepEqual(res.fields.sort(), ['email', 'name', 'privacy']);
+  assert.deepEqual(res.errors, { name: 'required', email: 'email', privacy: 'privacy' });
 });
 
 test('line breaks cannot be injected into the subject or reply-to', () => {

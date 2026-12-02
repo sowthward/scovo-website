@@ -1,54 +1,71 @@
 ---
-// Score gauge: a half circle from 0 to 100 in five bands. The band holding the score is Scientific Blue,
-// the others grey at 50%. Real numbers are in the HTML, and a visually hidden table repeats them for screen readers.
-// `dark` = charcoal version with white text, for use inside dark bands.
+// "Punteggio di visibilità SCOVO": half-circle gauge, 0 to 100, five bands, ticks at 0/25/50/75/100,
+// a needle at the score, the previous score as a faint mark, the band chip and the change chip.
+// Used ONLY for the visibility score. Real numbers are in the HTML, and a hidden table repeats them.
+// size "md": with band names, tick labels and (optionally) the four drivers; size "sm": for the hero card.
+import Bar from './Bar.astro';
 import { sample } from '../../lib/pages';
-interface Props { dark?: boolean; size?: 'md' | 'sm' }
-const { dark = false, size = 'md' } = Astro.props;
-const { score, max, bands } = sample;
+interface Props { size?: 'md' | 'sm'; drivers?: boolean; dark?: boolean }
+const { size = 'md', drivers = false, dark = false } = Astro.props;
+const { score, previous, max, bands, change } = sample;
 const L = sample.labels;
-const cx = 110, cy = 108, r = 86, gap = 1.1;
-const pt = (v: number, rad = r) => {
+const cx = 110, cy = 112, r = 86, gap = 1;
+const at = (v: number, rad: number) => {
   const a = Math.PI - (v / 100) * Math.PI;
-  return [cx + rad * Math.cos(a), cy - rad * Math.sin(a)].map((n) => n.toFixed(2)).join(' ');
+  return [cx + rad * Math.cos(a), cy - rad * Math.sin(a)];
 };
-const arc = (from: number, to: number) => `M ${pt(from + gap)} A ${r} ${r} 0 0 1 ${pt(to - gap)}`;
+const f = (n: number) => n.toFixed(2);
+const arc = (from: number, to: number) => {
+  const [x1, y1] = at(from + gap, r), [x2, y2] = at(to - gap, r);
+  return `M ${f(x1)} ${f(y1)} A ${r} ${r} 0 0 1 ${f(x2)} ${f(y2)}`;
+};
 const active = bands.find((b) => score >= b.from && score <= b.to)!;
-const next = bands[bands.indexOf(active) + 1];
-const segs = bands.map((b, i) => ({ ...b, d: arc(b.from, i === bands.length - 1 ? 100 : b.to + 1) }));
-const needle = pt(score, r - 26);
-const width = size === 'sm' ? 'max-w-[11rem]' : 'max-w-[13.5rem]';
+const segs = bands.map((b, i) => ({ ...b, d: arc(b.from, i === bands.length - 1 ? 100 : b.to + 1), on: b === active }));
+const labels = bands.map((b, i) => {
+  const mid = (b.from + (i === bands.length - 1 ? 100 : b.to + 1)) / 2;
+  const [x, y] = at(mid, r + 22);
+  return { text: b.label, x: f(x), y: f(y + 3), anchor: Math.abs(x - cx) < 8 ? 'middle' : x < cx ? 'end' : 'start' };
+});
+const ticks = [0, 25, 50, 75, 100].map((v) => {
+  const [x1, y1] = at(v, r - 10), [x2, y2] = at(v, r - 16), [tx, ty] = at(v, r - 27);
+  return { v, x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2), tx: f(tx), ty: f(ty + 3) };
+});
+const [nx, ny] = at(score, r - 30);
+const [p1x, p1y] = at(previous, r - 13), [p2x, p2y] = at(previous, r + 13);
+const ink = dark ? 'var(--color-white)' : 'var(--color-charcoal)';
+const md = size === 'md';
 ---
-<div class:list={['mx-auto w-full text-center', width, dark && 'text-white']}>
-  <svg viewBox="0 0 220 118" class="w-full" aria-hidden="true">
-    {segs.map((s) => (
-      <path d={s.d} fill="none" stroke-width="18" stroke-linecap="butt"
-        stroke={s === segs[bands.indexOf(active)] ? 'var(--color-blue)' : 'var(--color-grey)'}
-        stroke-opacity={s === segs[bands.indexOf(active)] ? 1 : 0.5} />
-    ))}
-    <line x1={cx} y1={cy} x2={needle.split(' ')[0]} y2={needle.split(' ')[1]} stroke-width="3.5" stroke-linecap="round" stroke={dark ? 'var(--color-white)' : 'var(--color-charcoal)'} />
-    <circle cx={cx} cy={cy} r="6" fill={dark ? 'var(--color-white)' : 'var(--color-charcoal)'} />
+<div class:list={['w-full text-center', dark && 'text-white']}>
+  <svg viewBox={md ? '-64 -16 348 154' : '10 18 200 116'} class:list={['mx-auto w-full', md ? 'max-w-[24rem]' : 'max-w-[12rem]']} aria-hidden="true">
+    {segs.map((s) => <path d={s.d} fill="none" stroke-width="18" stroke={s.on ? 'var(--color-blue)' : 'var(--color-grey)'} stroke-opacity={s.on ? 1 : 0.5} />)}
+    {md && labels.map((l) => <text x={l.x} y={l.y} text-anchor={l.anchor} font-size="9.5" fill={ink}>{l.text}</text>)}
+    {ticks.map((t) => <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke={ink} stroke-width="1.5" />)}
+    {md && ticks.map((t) => <text x={t.tx} y={t.ty} text-anchor="middle" font-size="8.5" fill={ink}>{t.v}</text>)}
+    <line x1={f(p1x)} y1={f(p1y)} x2={f(p2x)} y2={f(p2y)} stroke={ink} stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
+    <line x1={cx} y1={cy} x2={f(nx)} y2={f(ny)} stroke={ink} stroke-width="3.5" stroke-linecap="round" />
+    <circle cx={cx} cy={cy} r="6" fill={ink} />
   </svg>
   <p class="mt-1 leading-none" aria-hidden="true">
-    <span class:list={['text-[2.25rem] font-bold tabular-nums', dark ? 'text-white' : 'text-blue']}>{score}</span>
-    <span class="ml-1 text-[0.8125rem]">{L.outOf} {max}</span>
+    <span class:list={['font-bold tabular-nums', md ? 'text-[2.75rem]' : 'text-[2.25rem]', dark ? 'text-white' : 'text-blue']}>{score}</span><span class="text-base">/{max}</span>
   </p>
-  <p class="mt-2" aria-hidden="true">
-    <span class:list={['inline-flex items-center gap-2 rounded-full px-3 py-0.5 text-[0.9375rem] font-bold', dark ? 'bg-white text-charcoal' : 'bg-orange-tint']}>
-      <span class="h-2.5 w-2.5 rounded-full bg-orange"></span>{active.label}
-    </span>
+  <p class="mt-2 flex flex-wrap items-center justify-center gap-2" aria-hidden="true">
+    <span class="rounded-full border border-blue bg-white px-3 py-0.5 text-[0.9375rem] font-bold text-blue">{active.label}</span>
   </p>
-  {next && (
-    <p class:list={['mt-2 inline-block rounded-full border px-2.5 py-0.5 text-[0.8125rem]', dark ? 'border-white/60' : 'border-charcoal/40']} aria-hidden="true">
-      {L.nextLevel}: <strong class="whitespace-nowrap">{next.label} ({next.from})</strong>
-    </p>
+  {/* Change chip: white on orange is 3.1:1, so bold at 19 px (large text). */}
+  <p class="mt-2" aria-hidden="true"><span class="inline-block rounded-full bg-orange px-3 py-0.5 text-[1.1875rem] font-bold leading-snug text-white">{change}</span></p>
+  {drivers && (
+    <div class="mt-5 space-y-2.5 text-left">
+      {sample.drivers.map((d) => <Bar label={d.label} value={d.value} max={d.max} suffix={`/${d.max}`} />)}
+    </div>
   )}
   <table class="sr-only">
     <caption>{L.scoreName}</caption>
     <tbody>
       <tr><th scope="row">{L.scoreName}</th><td>{score} {L.outOf} {max}</td></tr>
       <tr><th scope="row">{L.band}</th><td>{active.label} ({active.from}–{active.to})</td></tr>
-      {next && <tr><th scope="row">{L.nextLevel}</th><td>{next.label} ({next.from})</td></tr>}
+      <tr><th scope="row">{L.previous}</th><td>{previous}</td></tr>
+      <tr><th scope="row">{change}</th><td></td></tr>
+      {bands.map((b) => <tr><th scope="row">{L.band}</th><td>{b.label}: {b.from}–{b.to}</td></tr>)}
     </tbody>
   </table>
 </div>

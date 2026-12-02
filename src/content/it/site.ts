@@ -6,27 +6,28 @@ const site: SiteContent = {
   otherDomain: 'https://scovo.io',
   otherLocale: 'en',
   name: 'SCOVO',
-  descriptor: "Visibilità sull'AI per imprenditori di PMI B2B",
+  descriptor: "Visibilità sull'AI per piccole e medie imprese B2B",
   description:
-    'SCOVO misura come la tua azienda compare nelle risposte di ChatGPT, Gemini, Perplexity e Claude, e ti dice cosa fare.',
+    'SCOVO misura e consiglia le azioni: misura come la tua azienda compare nelle risposte di ChatGPT, Gemini, Perplexity e Claude e ti consiglia cosa fare.',
   email: 'info@loscovo.it',
   ctaLabel: 'Richiedi una demo',
+  parent: { text: 'un prodotto ctrlpost', url: 'https://ctrlpost.io' },
   seo: {
-    keywords: 'visibilità AI, AI visibility, GEO, Generative Engine Optimization, AI search, ChatGPT, PMI B2B',
-    audienceType: 'Imprenditori di PMI B2B',
-    // The build prompt adds "Un prodotto ctrlpost." here. Left out: ctrlpost was removed from the site on 26 Nov 2026.
-    llmsIntro: "SCOVO: visibilità sull'AI per imprenditori di PMI B2B. Monitoraggio della visibilità nelle risposte delle AI (GEO).",
+    keywords: "visibilità sull'AI, AI visibility, GEO, Generative Engine Optimization, AI search, PMI B2B",
+    audienceType: 'Piccole e medie imprese B2B',
+    llmsIntro: "SCOVO: visibilità sull'AI per piccole e medie imprese B2B. SCOVO misura e consiglia le azioni. Monitoraggio della visibilità nelle risposte delle AI (GEO).",
   },
 
   // A menu item whose page is hidden is not shown.
   nav: [
     { label: 'Cosa fa', anchor: '#cosa-fa' },
-    { label: 'Come funziona', anchor: '#come-funziona' },
+    // "Come funziona" now points to the funnel: the section "Come funziona: chi fa che cosa?" was removed on 2 Dec.
+    { label: 'Come funziona', anchor: '#funnel' },
     { label: 'Per chi è', anchor: '#per-chi-e' },
     { label: 'Funzionalità', page: 'features' },
     { label: 'Prezzi', page: 'pricing' },
     { label: 'Settori', group: 'sectors' },
-    { label: 'Come misuriamo', page: 'measure' },
+    { label: 'Metodologia', page: 'measure' },
     { label: 'Chi siamo', page: 'about' },
     { label: 'Contatti', page: 'contact' },
   ],
@@ -38,19 +39,21 @@ const site: SiteContent = {
         title: 'Prodotto',
         items: [
           { label: 'Cosa fa', anchor: '#cosa-fa' },
-          { label: 'Come funziona', anchor: '#come-funziona' },
-          { label: 'Come misuriamo', page: 'measure' },
+          { label: 'Come funziona', anchor: '#funnel' },
+          { label: 'Metodologia', page: 'measure' },
           { label: 'Funzionalità', page: 'features' },
           { label: 'Prezzi', page: 'pricing' },
+          { label: 'Glossario', page: 'glossary' },
         ],
       },
       {
         // Each sector links to the homepage section until its page is published.
         title: 'Per chi è',
         items: [
-          { label: 'Meccanica di precisione e conto terzi', page: 'sector-cnc', fallback: '#per-chi-e' },
-          { label: 'Fornitura automotive', page: 'sector-automotive', fallback: '#per-chi-e' },
-          { label: 'Distribuzione e servizi B2B', page: 'sector-b2b', fallback: '#per-chi-e' },
+          { label: 'Industria e meccanica di precisione', page: 'sector-cnc', fallback: '#per-chi-e' },
+          { label: 'Automotive, ricambi e aftermarket', page: 'sector-automotive', fallback: '#per-chi-e' },
+          { label: 'Distribuzione e commercio B2B', page: 'sector-b2b', fallback: '#per-chi-e' },
+          { label: 'Servizi tecnici e professionali B2B', page: 'sector-services', fallback: '#per-chi-e' },
         ],
       },
       {
@@ -119,6 +122,18 @@ const site: SiteContent = {
       sourceOptions: ['Ricerca online', 'LinkedIn', 'Passaparola', "Me l'ha suggerito un'AI", 'Evento o fiera', 'Altro'],
       message: 'Messaggio',
       optional: 'facoltativo',
+      vat: 'Partita IVA',
+      vatHint: 'Per esempio: 01234567890 oppure IT01234567890',
+      role: 'Ruolo',
+      roleOptions: ['Titolare o socio', 'Mi occupo di marketing o vendite', 'Altro'],
+    },
+    requiredNote: '* campo obbligatorio',
+    errors: {
+      required: 'Campo obbligatorio.',
+      email: 'Inserisci un indirizzo email valido.',
+      website: 'Inserisci un sito web valido, per esempio tuaazienda.it.',
+      vat: 'Partita IVA non valida: 11 cifre, oppure il prefisso del paese seguito dal numero.',
+      privacy: "Per inviare la richiesta accetta l'informativa sulla privacy.",
     },
     privacyBefore: "Ho letto l'",
     privacyLink: 'informativa sulla privacy',

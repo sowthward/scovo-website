@@ -1,0 +1,16 @@
+---
+// Channel of an action, plus impact and effort marked as an indicative estimate. Replaces the three action tags (2 Dec 2026).
+import Icon from '../Icon.astro';
+import { sample } from '../../lib/pages';
+import type { SampleAction } from '../../content/types';
+interface Props { action: SampleAction }
+const { action } = Astro.props;
+const L = sample.labels;
+const icon = { site: 'dashboard', external: 'link', social: 'post', content: 'file', reputation: 'people' }[action.channel];
+---
+<p class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.8125rem]">
+  <span class="inline-flex items-center gap-1.5 rounded-full border border-blue bg-white px-2.5 py-0.5 font-bold text-blue">
+    <Icon name={icon} size={14} /><span class="sr-only">{L.channel}: </span>{sample.channels[action.channel]}
+  </span>
+  <span>{L.impact} <strong>{sample.levels[action.impact]}</strong> · {L.effort} <strong>{sample.levels[action.effort]}</strong> <span class="italic">({L.estimate})</span></span>
+</p>

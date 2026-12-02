@@ -4,6 +4,8 @@ import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import MockScore from '../components/mock/MockScore.astro';
 import MockKeywords from '../components/mock/MockKeywords.astro';
+import Icon from '../components/Icon.astro';
+import { href, isPublished } from '../lib/pages';
 const { page } = Astro.props;
 const faq = {
   '@type': 'FAQPage',
@@ -19,6 +21,7 @@ const faq = {
         <div class="max-w-3xl">
           <h2 class="h2 text-blue">{b.q}</h2>
           {b.a.map((p: string, j: number) => <p class:list={[j === 0 ? 'lead mt-5 font-bold' : 'mt-3']}>{p}</p>)}
+          {b.link && isPublished(b.link.page) && <p class="mt-4"><a class="link inline-flex items-center gap-1.5 py-1 font-bold" href={href(b.link.page)}>{b.link.label}<Icon name="arrow" size={18} /></a></p>}
         </div>
         {b.score && (
           <div class="mt-10 grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]">
@@ -62,14 +65,10 @@ const faq = {
     <div class="max-w-3xl"><MockKeywords /></div>
   </Section>
 
-  <Section bg="sand" title={page.glossary.title} lead={page.glossary.lead}>
-    <dl class="grid gap-4 md:grid-cols-2">
-      {page.glossary.items.map(([term, def]: string[]) => (
-        <div class="card !p-5">
-          <dt class="font-bold">{term}</dt>
-          <dd class="mt-1">{def}</dd>
-        </div>
-      ))}
-    </dl>
-  </Section>
+  {/* The glossary has its own page since 2 Dec 2026. */}
+  {isPublished('glossary') && (
+    <Section bg="sand" title={page.glossaryLink.title} lead={page.glossaryLink.lead}>
+      <p><a class="link inline-flex items-center gap-1.5 py-1 text-[1.1875rem] font-bold" href={href('glossary')}>{page.glossaryLink.link}<Icon name="arrow" size={18} /></a></p>
+    </Section>
+  )}
 </Layout>

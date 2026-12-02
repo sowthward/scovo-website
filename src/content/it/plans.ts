@@ -44,7 +44,7 @@ const plans: PlansContent = {
     title: 'Cosa include ogni piano',
     lead: "Le quantità di ogni piano, una accanto all'altra.",
     rows: [
-      { label: 'Motori AI', cells: all('4') },
+      { label: 'Piattaforme AI', cells: all('4') },
       { label: 'Domande monitorate', cells: {} },
       { label: 'Parole chiave', cells: {} },
       { label: 'Frequenza delle misurazioni', cells: {} },
@@ -54,68 +54,34 @@ const plans: PlansContent = {
     ],
   },
 
-  // Do not add rows for anything that is not in the product. Engine names are plain text, no logos.
+  // Features page, published 2 Dec 2026 without prices. Every published row is filled in (TBC guard).
   featureGroups: [
     {
-      title: 'Motori AI',
-      description: 'I motori a cui facciamo le domande.',
+      title: 'Cosa misura',
+      description: 'La tua visibilità sulle principali piattaforme AI.',
       rows: [
-        { label: 'ChatGPT', cells: all(true) },
-        { label: 'Gemini', cells: all(true) },
-        { label: 'Perplexity', cells: all(true) },
-        { label: 'Claude', cells: all(true) },
-        { label: 'Microsoft Copilot', cells: all('non ancora misurato') },
+        { label: 'Piattaforme AI: ChatGPT, Gemini, Perplexity, Claude', cells: all(true) },
+        { label: 'Punteggio di visibilità SCOVO', cells: all(true) },
+        { label: "Quota di voce e concorrenti nominati dall'AI", cells: all(true) },
+        { label: "Visibilità e quota di voce per fase d'acquisto", cells: all(true) },
+        { label: "Fonti citate dall'AI: il tuo sito, elenchi e portali di settore, stampa di settore, recensioni, forum, LinkedIn", cells: all(true) },
       ],
     },
     {
-      title: 'Misurazione',
-      description: 'Quanto misuriamo e ogni quanto.',
+      title: 'Cosa ricevi',
+      description: 'Le azioni consigliate e i risultati nel tempo.',
       rows: [
-        { label: 'Domande dei tuoi clienti', cells: {} },
-        { label: 'Parole chiave', cells: {} },
-        { label: 'Ripetizioni per domanda e motore', cells: {} },
-        { label: 'Misurazioni', cells: {} },
-        { label: 'Lingue', cells: {} },
-        { label: 'Domande create in automatico dal tuo sito', cells: {} },
-        { label: "Confronto con l'app ChatGPT", cells: {} },
+        { label: 'Lacune nei contenuti e azioni consigliate, con canale, impatto e impegno', cells: all(true) },
+        { label: 'Executive Summary', cells: all(true) },
+        { label: 'Monitoraggio dei risultati nel tempo', cells: all(true) },
       ],
     },
     {
-      title: 'Dashboard',
-      description: 'Le pagine in cui leggi i risultati.',
+      title: 'Lingue e prova',
+      description: 'In quante lingue misuriamo e come iniziare.',
       rows: [
-        { label: 'Sintesi con verdetto e Punteggio SCOVO', cells: {} },
-        { label: 'Cosa fare: azioni in ordine di priorità', cells: {} },
-        { label: 'Parole chiave e hashtag', cells: {} },
-        { label: 'LinkedIn: chi viene citato e cosa scrivere', cells: {} },
-        { label: 'Dettagli: fasi, concorrenti, fonti', cells: {} },
-        { label: 'Come misuriamo', cells: {} },
-      ],
-    },
-    {
-      title: 'Azioni',
-      description: 'Chi può occuparsi di ogni azione consigliata.',
-      rows: [
-        { label: 'Fallo tu', cells: {} },
-        { label: 'Passa al tuo web developer', cells: {} },
-        { label: 'Possiamo farlo noi', cells: {} },
-      ],
-    },
-    {
-      title: 'Report',
-      description: 'Cosa ricevi dopo ogni misurazione.',
-      rows: [
-        { label: 'Email con verdetto e prima azione', cells: {} },
-        { label: 'PDF di una pagina', cells: {} },
-        { label: 'Prima e dopo tra due misurazioni', cells: {} },
-      ],
-    },
-    {
-      title: 'Assistenza',
-      description: 'A chi puoi scrivere.',
-      rows: [
-        { label: 'Referente italiano', cells: {} },
-        { label: 'Email', cells: {} },
+        { label: 'Lingue', cells: { starter: '1', professional: '5', enterprise: '5' } },
+        { label: 'Prova gratuita di 14 giorni', cells: { starter: true, professional: false, enterprise: false } },
       ],
     },
   ],

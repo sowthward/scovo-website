@@ -6,7 +6,7 @@ import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import PersonCard from '../components/PersonCard.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { site, team } from '../lib/pages';
+import { site, people } from '../lib/pages';
 const { page } = Astro.props;
 ---
 <Layout page={page}>
@@ -15,7 +15,7 @@ const { page } = Astro.props;
   </PageHero>
   <Section title={page.teamTitle}>
     <div class="grid max-w-5xl gap-6 md:grid-cols-2">
-      {team.people.map((p) => <PersonCard person={p} />)}
+      {people.map((p) => <PersonCard person={p} />)}
     </div>
     <div class="mt-6 grid gap-6 lg:grid-cols-3">
       <Card>

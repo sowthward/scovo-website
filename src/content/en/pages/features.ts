@@ -1,21 +1,20 @@
 import type { PageBase } from '../../types';
 import plans from '../plans';
 
-// Hidden until every TBC in ../plans.ts is replaced. Then set published: true.
 const page = {
   key: 'features',
   slug: 'features',
   view: 'Features',
-  published: false,
+  published: true, // published 2 Dec 2026, without prices
   navLabel: 'Features',
   meta: { title: 'Features | SCOVO', description: 'What each SCOVO plan includes, line by line: AI engines, measurement, dashboard, actions, report and support.' },
   h1: 'Features',
-  lead: 'What each plan includes, line by line.',
+  lead: "SCOVO measures your AI visibility and recommends actions to improve it.",
   tableCaption: 'Feature comparison by plan',
   choosePlan: 'Choose the plan to view',
-  trialLine: { before: 'The 14-day trial is described on the ', link: 'Pricing', after: ' page.' },
-  // Plan names, prices and limits: one shared file.
-  plans,
+  // Only the plan names and the feature rows: no prices on this page (TBC guard).
+  columns: plans.plans.map((p) => ({ key: p.key, name: p.name })),
+  groups: plans.featureGroups.map((g) => ({ ...g, rows: g.rows.filter((r) => r.published !== false) })),
 } satisfies PageBase;
 
 export default page;

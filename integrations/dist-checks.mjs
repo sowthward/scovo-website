@@ -1,7 +1,9 @@
 // Checks on the finished build. They run at the end of every `astro build`, so a failing check fails the build.
 //
-// 1. No built file may contain "ctrlpost" (case-insensitive). SCOVO stands alone on the site (decision of 26 Nov 2026).
-//    Repository documents (README, TODO, REVIEW, DEPLOY) are not part of the build and may still mention it.
+// 1. "ctrlpost" (any letter case) may appear only inside the <footer> of a page: the parent line "un prodotto ctrlpost"
+//    sits in the footer and nowhere else (decision of 2 Dec 2026, replacing the full removal of 26 Nov).
+//    Any other place in any built file fails the build: header, body, JSON-LD, llms.txt, sitemap, scripts, styles.
+//    Repository documents (README, TODO, REVIEW, DEPLOY) are not part of the build and may mention it.
 // 2. Production builds only: a published page may not show "TODO" or "TBC" anywhere in its text.
 //    Preview builds keep showing them (as grey chips and boxes) so work in progress can be reviewed.
 //
@@ -41,11 +43,17 @@ export function visibleText(html) {
 
 export const isHiddenPage = (html) => /<meta name="robots" content="[^"]*noindex/i.test(html);
 
-/** Every built text file that mentions ctrlpost. */
+/** The page without its <footer> element. */
+export const withoutFooter = (html) => html.replace(/<footer[\s\S]*?<\/footer>/gi, '');
+
+/** Every built text file that mentions ctrlpost outside a page footer. */
 export function findCtrlpost(dir) {
   return walk(dir)
     .filter((f) => !BINARY.has(extname(f).toLowerCase()))
-    .filter((f) => /ctrlpost/i.test(readFileSync(f, 'utf8')))
+    .filter((f) => {
+      const text = readFileSync(f, 'utf8');
+      return /ctrlpost/i.test(extname(f).toLowerCase() === '.html' ? withoutFooter(text) : text);
+    })
     .map((f) => relative(dir, f));
 }
 
@@ -72,7 +80,7 @@ export function runChecks(dir, env = process.env) {
   const errors = [];
   const ctrl = findCtrlpost(dir);
   if (ctrl.length) {
-    errors.push(`"ctrlpost" found in the built site. SCOVO stands alone on the site. Files:\n  - ${ctrl.join('\n  - ')}`);
+    errors.push(`"ctrlpost" found outside the page footer. The parent line belongs in the footer only. Files:\n  - ${ctrl.join('\n  - ')}`);
   }
   if (isProductionBuild(env)) {
     const marked = findMarkersOnPublished(dir);
@@ -94,7 +102,7 @@ export default function distChecks() {
         const root = fileURLToPath(dir);
         const errors = runChecks(root);
         if (errors.length) throw new Error(`\n${errors.join('\n\n')}\n`);
-        logger.info(isProductionBuild() ? 'Production checks passed: no ctrlpost, no TODO or TBC on published pages.' : 'Checks passed: no ctrlpost. (TODO and TBC are checked on production builds only.)');
+        logger.info(isProductionBuild() ? 'Production checks passed: ctrlpost in the footer only, no TODO or TBC on published pages.' : 'Checks passed: ctrlpost in the footer only. (TODO and TBC are checked on production builds only.)');
       },
     },
   };

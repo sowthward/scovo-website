@@ -1,0 +1,82 @@
+// 2 Dec 2026 change prompt, "done when" checks that the other suites do not cover.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { walk, visibleText, isHiddenPage } from '../integrations/dist-checks.mjs';
+
+const out = {};
+before(() => {
+  for (const loc of ['it', 'en']) {
+    out[loc] = mkdtempSync(join(tmpdir(), `scovo-d-${loc}-`));
+    const res = spawnSync('npx', ['astro', 'build', '--outDir', out[loc]], { env: { ...process.env, SITE_LOCALE: loc, ASTRO_TELEMETRY_DISABLED: '1', CF_PAGES_BRANCH: '', SCOVO_PRODUCTION: '' }, encoding: 'utf8' });
+    assert.equal(res.status, 0, res.stdout + res.stderr);
+  }
+});
+after(() => Object.values(out).forEach((d) => rmSync(d, { recursive: true, force: true })));
+
+// Visible text of every published page, without the social-channel links ("SCOVO su YouTube" is a channel, not a source).
+const publishedText = (loc) =>
+  walk(out[loc])
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => ({ f, html: readFileSync(f, 'utf8') }))
+    .filter(({ html }) => !isHiddenPage(html))
+    .map(({ f, html }) => ({ f: f.slice(out[loc].length + 1), text: visibleText(html.replace(/<ul[^>]*data-social[\s\S]*?<\/ul>/g, '')) }));
+
+const BANNED = [
+  /imprenditor/i, /nell'AI/, /competitive intelligence/i, /analisi competitiva/i, /Officina Esempio/, /Passaparola Digitale/i,
+  /digital word of mouth/i, /Copilot/, /Fallo tu/, /Passa al tuo web developer/, /Può farlo/, /Possiamo farlo noi/, /Do it yourself/,
+  /Pass to your web developer/, /We can do it for you/, /chi fa che cosa/i, /who does what\?/i, /\bleaders\b/i, /non è un cliente reale/,
+  /Punteggio SCOVO\b/, /SCOVO score\b/, /punti? ciech/i, /email con il verdetto/i, /hashtag pronti/i, /Come misuriamo/, /How we measure/,
+];
+const SOURCES = [/YouTube/i, /Wikipedia/i, /Reddit/i, /associazion/i, /\bassociations?\b/i, /marketplace/i, /siti di confronto/i, /comparison sites?/i, /siti dei distributori/i, /distributor sites?/i];
+
+for (const loc of ['it', 'en']) {
+  test(`${loc}: none of the retired words, labels or services on a published page`, () => {
+    const hits = [];
+    for (const { f, text } of publishedText(loc)) for (const re of BANNED) { const m = text.match(re); if (m) hits.push(`${f}: "${m[0]}"`); }
+    for (const re of BANNED) { const m = readFileSync(join(out[loc], 'llms.txt'), 'utf8').match(re); if (m) hits.push(`llms.txt: "${m[0]}"`); }
+    assert.deepEqual(hits, []);
+  });
+
+  test(`${loc}: no source type outside the agreed list is named`, () => {
+    const hits = [];
+    for (const { f, text } of publishedText(loc)) for (const re of SOURCES) { const m = text.match(re); if (m) hits.push(`${f}: "${m[0]}"`); }
+    assert.deepEqual(hits, []);
+  });
+
+  test(`${loc}: the features page and the glossary are published; pricing stays hidden`, () => {
+    const [features, glossary, pricing] = loc === 'it' ? ['funzionalita', 'glossario', 'prezzi'] : ['features', 'glossary', 'pricing'];
+    const fe = readFileSync(join(out[loc], `${features}.html`), 'utf8');
+    const gl = readFileSync(join(out[loc], `${glossary}.html`), 'utf8');
+    assert.ok(!isHiddenPage(fe) && !isHiddenPage(gl));
+    assert.ok(isHiddenPage(readFileSync(join(out[loc], `${pricing}.html`), 'utf8')));
+    const set = JSON.parse(gl.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((n) => n['@type'] === 'DefinedTermSet');
+    assert.equal(set.hasDefinedTerm.length, 15);
+    assert.equal((gl.slice(gl.indexOf('<main')).match(/<details/g) ?? []).length, 15, 'one "read more" per term');
+    assert.doesNotMatch(visibleText(gl), /TODO/, 'the glossary is complete');
+    const home = readFileSync(join(out[loc], 'index.html'), 'utf8');
+    for (const label of loc === 'it' ? ['Funzionalità', 'Glossario'] : ['Features', 'Glossary']) assert.ok(home.slice(home.indexOf('<footer')).includes(`>${label}</a>`), `footer: ${label}`);
+  });
+
+  test(`${loc}: the form marks the required fields and offers the optional VAT number and role`, () => {
+    const home = readFileSync(join(out[loc], 'index.html'), 'utf8');
+    const form = home.slice(home.indexOf('id="demo"'));
+    for (const n of ['name', 'company', 'website', 'email', 'privacy']) assert.match(form, new RegExp(`id="f-${n}"[^>]*required`), `${n} required`);
+    for (const n of ['vat', 'role', 'source']) assert.doesNotMatch(form, new RegExp(`id="f-${n}"[^>]*required`), `${n} optional`);
+    for (const n of ['name', 'company', 'website', 'email', 'vat', 'privacy']) assert.ok(form.includes(`id="f-${n}-error"`), `${n} error slot`);
+    assert.ok(form.includes(loc === 'it' ? '* campo obbligatorio' : '* required field'));
+  });
+
+  test(`${loc}: /metodologia (or /methodology) redirects to the methodology page`, () => {
+    const r = readFileSync(join(out[loc], '_redirects'), 'utf8');
+    assert.ok(r.includes(loc === 'it' ? '/metodologia /come-misuriamo 301' : '/methodology /how-we-measure 301'));
+  });
+
+  test(`${loc}: the only dark band is the footer`, () => {
+    const home = readFileSync(join(out[loc], 'index.html'), 'utf8');
+    assert.doesNotMatch(home.slice(0, home.indexOf('<footer')), /class="[^"]*\b(bg-charcoal|bg-black)\b/);
+  });
+}

@@ -24,7 +24,7 @@ const page = {
       // The trial question lives here only (27 Nov).
       ...faq.pricing,
       { q: 'What is a measurement?', a: 'In one measurement we put 12 questions to 4 AI engines, three times each. We read 144 answers in all.' },
-      { q: 'Which AI engines do you measure?', a: 'ChatGPT, Gemini, Perplexity and Claude. Microsoft Copilot is not measured yet.' },
+      { q: 'Which AI platforms do you measure?', a: 'ChatGPT, Gemini, Perplexity and Claude.' },
     ],
   },
 } satisfies PageBase;

@@ -11,12 +11,15 @@ const isCurrent = (h?: string) => h === path;
 ---
 <header class="sticky top-0 z-40 border-b border-grey/50 bg-white" data-header>
   <div class="container-x flex h-16 items-center gap-4 xl:gap-6">
-    <a href="/" aria-label={site.labels.homeLink} class="inline-flex min-h-11 items-center text-blue no-underline">
-      <Wordmark class="text-[1.75rem]" />
-    </a>
+    {/* The descriptor sits under the wordmark (2 Dec 2026). Only the wordmark is the link ("SCOVO, home"), so the
+        link's accessible name contains its visible text (WCAG 2.5.3). */}
+    <div class="flex flex-none flex-col justify-center">
+      <a href="/" aria-label={site.labels.homeLink} class="inline-flex text-blue no-underline"><Wordmark class="text-[1.625rem]" /></a>
+      <span class="mt-0.5 max-w-[10.5rem] text-[0.6875rem] leading-tight text-charcoal sm:max-w-[13rem]">{site.descriptor}</span>
+    </div>
 
     <nav class="ml-4 hidden flex-1 xl:block" aria-label={site.labels.menu}>
-      <ul class="flex items-center gap-5 text-[0.9375rem]">
+      <ul class="flex items-center gap-4 text-[0.9375rem]">
         {nav.map((item) => (
           <li class="relative">
             {item.children ? (

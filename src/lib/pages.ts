@@ -91,3 +91,6 @@ export const faq: FaqContent = faqModules[`../content/${locale}/faq.ts`]!.defaul
 import socialData from '../data/social.json';
 export interface Social { id: string; name: string; icon: string; url: string; label: string }
 export const socials: Social[] = socialData.map((s) => ({ ...s, label: s.label[locale] }));
+
+/** The people shown on this site (showOn in team.ts). */
+export const people = team.people.filter((p) => p.showOn.includes(locale));

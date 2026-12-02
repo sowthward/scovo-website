@@ -1,5 +1,5 @@
 ---
-// "Come ti vede l'AI": the score gauge, the share-of-voice donut and the reasons behind the score.
+// "Come ti vede l'AI" product card: gauge with drivers, share-of-voice donut, and the score by platform.
 import Frame from './Frame.astro';
 import ScoreGauge from './ScoreGauge.astro';
 import ShareDonut from './ShareDonut.astro';
@@ -8,21 +8,17 @@ import { sample } from '../../lib/pages';
 ---
 <Frame title={sample.labels.scoreName}>
   <div class="grid items-start gap-6 sm:grid-cols-2">
-    <ScoreGauge />
-    <ShareDonut />
+    <ScoreGauge size="sm" />
+    <ShareDonut size="sm" caption={false} />
   </div>
   <div class="mt-5 grid gap-6 border-t border-grey/50 pt-4 sm:grid-cols-2">
     <div>
       <p class="mb-2.5 text-[0.8125rem] font-bold">{sample.labels.drivers}</p>
-      <div class="space-y-2.5">
-        {sample.drivers.map((d) => <Bar label={d.label} value={d.value} max={d.max} suffix={` ${sample.labels.outOf} ${d.max}`} />)}
-      </div>
+      <div class="space-y-2.5">{sample.drivers.map((d) => <Bar label={d.label} value={d.value} max={d.max} suffix={`/${d.max}`} />)}</div>
     </div>
     <div>
       <p class="mb-2.5 text-[0.8125rem] font-bold">{sample.labels.engines}</p>
-      <div class="space-y-2.5">
-        {sample.engines.map((e) => <Bar label={e.label} value={e.value} max={100} empty={sample.labels.notMeasured} />)}
-      </div>
+      <div class="space-y-2.5">{sample.engines.map((e) => <Bar label={e.label} value={e.value} max={100} />)}</div>
     </div>
   </div>
 </Frame>

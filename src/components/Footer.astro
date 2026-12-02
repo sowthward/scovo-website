@@ -30,7 +30,9 @@ const companyLine = c.showStreet && c.name && c.vat
         <a href="/" aria-label={site.labels.homeLink} class="inline-flex min-h-11 items-center text-white no-underline">
           <Wordmark class="text-[2rem]" />
         </a>
-        <p class="mt-1 text-base text-white/85">{site.descriptor}</p>
+        {/* The parent line, in the footer only (2 Dec 2026). The build fails if "ctrlpost" appears anywhere else. */}
+        <p class="text-base"><a href={site.parent.url} rel="noopener" class="inline-flex min-h-11 items-center text-white underline underline-offset-4 hover:decoration-orange hover:decoration-2">{site.parent.text}</a></p>
+        <p class="text-base text-white/85">{site.descriptor}</p>
       </div>
       <div>
         <h2 class="text-base font-bold">{f.startTitle}</h2>
