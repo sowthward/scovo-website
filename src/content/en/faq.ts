@@ -7,15 +7,15 @@ const faq: FaqContent = {
   home: [
     {
       q: 'What is SCOVO?',
-      a: 'SCOVO is an AI visibility platform for leaders of B2B small and medium-sized businesses in Europe. It shows whether ChatGPT, Gemini, Perplexity and Claude name your company when your customers ask about products and services like yours, who they name instead, and what you can do to improve.',
+      a: 'SCOVO is an AI visibility platform for B2B small and medium-sized businesses in Europe. It shows whether ChatGPT, Gemini, Perplexity and Claude name your company when your customers ask about products and services like yours, who they name instead, and what you can do to improve.',
     },
     {
       q: 'Which AI platforms does SCOVO monitor?',
-      a: 'ChatGPT, Gemini, Perplexity and Claude: the AI assistants your customers use most to look for suppliers. Microsoft Copilot is not measured yet.',
+      a: 'ChatGPT, Gemini, Perplexity and Claude: the main AI platforms used to look for suppliers.',
     },
     {
-      q: 'How does the SCOVO Score work?',
-      a: 'The SCOVO Score runs from 0 to 100 and adds up four parts: Presence, how often AI names you (up to 45 points), Position (20), Tone (15) and Sources, whether AI cites your own site or content (20). Next to the score you see your share of voice against your competitors. Measurement after measurement, you see whether your actions are working.',
+      q: 'How does the SCOVO Visibility Score work?',
+      a: 'The SCOVO Visibility Score runs from 0 to 100 and adds up four parts: Presence, how often AI names you (up to 45 points), Position (20), Tone (15) and Sources, whether AI cites your own site or content (20). Next to the score you see your share of voice against your competitors. Measurement after measurement, you see whether your actions are working.',
     },
     {
       q: 'Does SCOVO measure visibility in more than one language?',
@@ -31,11 +31,15 @@ const faq: FaqContent = {
     },
     {
       q: 'What does tracking AI visibility let me do?',
-      a: 'It shows where AI finds information about you: your website, your LinkedIn page and other social media, business directories and comparison sites. Knowing how visible you are, and where, compared with your competitors, lets you choose what to improve and check the result at the next measurement.',
+      a: 'It shows where AI finds information about you: your website, directories and sector portals, trade press, reviews, forums and LinkedIn. Knowing how visible you are, and where, compared with your competitors, lets you choose what to improve and check the result at the next measurement.',
     },
     {
       q: 'How does SCOVO identify my competitors?',
       a: 'SCOVO suggests them from your website and from the companies AI names in its answers to your questions. You choose and edit the list, so it reflects your real competitors.',
+    },
+    {
+      q: 'What is the difference between AI visibility and SEO?',
+      a: "SEO works to get your website into Google's list of results. AI visibility is about the answer the AI writes: whether it names you, whether it cites you as a source, and how it talks about you. The two help each other: a clear website is also one of the main sources AI assistants read.",
     },
   ],
   pricing: [

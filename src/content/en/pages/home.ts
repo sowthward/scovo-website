@@ -1,7 +1,8 @@
 import type { PageBase } from '../../types';
 import site from '../site';
 
-// English copy is written from the outcome, not translated word for word.
+// Homepage, 2 Dec 2026. English written from the outcome, not translated. Every section ends with a value line:
+// a statement of purpose, never a promised result.
 const page = {
   key: 'home',
   slug: '',
@@ -10,73 +11,118 @@ const page = {
   navLabel: 'Home',
   meta: {
     title: `SCOVO · ${site.descriptor}`,
-    // Starts with the descriptor (sentence case, as in the change prompt). Under 160 characters.
-    // The change prompt ends it with "A ctrlpost product.": left out, ctrlpost was removed from the site on 26 Nov 2026.
-    description: "AI visibility for B2B SME leaders: find out whether ChatGPT and other AI assistants recommend your company, and what to do if they don't.",
+    // Starts with the descriptor. Under 160 characters (tests/no-trial.test.mjs).
+    description: `${site.descriptor}: see how AI assistants see your company, which competitors they recommend, and what to do about it.`,
   },
 
   hero: {
-    h1: 'When a buyer asks ChatGPT for a supplier, does your name come up?',
-    sub: 'Find out whether ChatGPT and other AI assistants recommend your company, and what to do if they do not.',
-    exampleLink: 'See an example',
+    // The highlighted words are underlined in orange: orange text on Scientific Blue fails contrast (see the pull request).
+    h1: ['When your prospects look for a supplier, does AI recommend ', 'you or your competitors', '?'],
+    sub: 'Find out how ChatGPT, Gemini, Perplexity and Claude see your company, which competitors they recommend, and what to do so new customers in your niche can find you.',
+    cta: 'See your AI visibility',
+    exampleLink: 'See an example report',
   },
 
-  intro: {
-    title: 'Digital word of mouth',
-    text: 'Buyers now ask an AI for a supplier the way they used to ask a colleague. The AI names a few companies. SCOVO shows whether yours is one of them, and what to do if it is not.',
+  benefits: {
+    title: 'Why it matters for your business',
+    items: [
+      { icon: 'people', title: 'New customers', text: 'Get found by buyers who ask AI for a supplier like you: more qualified leads in your niche.' },
+      { icon: 'compare', title: 'Your competitors', text: 'See which competitors AI recommends instead of you, and why.' },
+      { icon: 'globe', title: 'Growth abroad', text: 'Measure your visibility in the languages and markets you sell to.' },
+      { icon: 'tag', title: 'Focused marketing', text: 'Know where to put your time and budget: website, LinkedIn, sector directories or content.' },
+    ],
+  },
+
+  search: {
+    title: 'The new way B2B buyers find suppliers',
+    text: 'Buyers now ask an AI for a supplier the way they used to ask a colleague. The AI answers with a few names, taken from your website but also from directories and sector portals, trade press, reviews, forums and LinkedIn. SCOVO shows whether your company is one of those names, which sources that depends on, and what to do if it is not.',
+    value: 'If AI does not name you, the buyer does not find you.',
   },
 
   product: {
-    title: 'What does SCOVO do?',
-    lead: 'It measures how your company appears in answers from ChatGPT, Gemini, Perplexity and Claude. Then it tells you what to do, most important first.',
+    title: 'SCOVO measures and recommends actions',
+    intro: 'SCOVO identifies the biggest gaps and recommends the actions most likely to improve your visibility.',
+    points: [
+      { icon: 'dashboard', text: 'Executive-level insights to drive your AI search strategy' },
+      { icon: 'compare', text: 'Tracking for your AI optimization efforts' },
+      { icon: 'spark', text: 'Identify content gaps and take action' },
+    ],
     cards: [
       {
         mock: 'score',
         title: 'How AI sees you',
-        text: 'The SCOVO score runs from 0 to 100. Next to the number you get the reasons: how often you appear, in what position, in what tone and from which sources.',
+        text: 'The SCOVO Visibility Score runs from 0 to 100. Next to the number you get the reasons: how often you appear, in what position, in what tone and from which sources.',
         link: 'How the score is built',
         to: { page: 'measure' },
       },
       {
         mock: 'actions',
         title: 'What to do now',
-        text: 'A short list of actions, most important first. Each one says who can take care of it.',
-        link: 'See the three kinds of action',
-        to: { anchor: '#come-funziona' },
+        text: 'A short list of actions, most important first. Each one shows its channel and an estimate of impact and effort.',
+        link: 'See the four steps',
+        to: { anchor: '#percorso' },
       },
     ],
+    value: 'You know what to work on so new customers can find you.',
   },
 
-  actions: {
-    title: 'How it works: who does what?',
-    lead: 'Every action carries a label. It tells you whether you can do it yourself, whether it needs your web developer, or whether we can take it on for you.',
-    exampleLabel: 'Example',
-    cards: [
-      { tag: 'diy', title: 'Do it yourself', text: 'Actions that need no technical skill. A phone call, an email or a post is enough.' },
-      { tag: 'dev', title: 'Pass to your web developer', text: 'Changes to your website, written so that whoever runs it knows what to do.' },
+  example: {
+    id: 'esempio',
+    title: 'How AI sees you',
+    note: 'Points, not percentages: the score runs from 0 to 100. Under 5 points of difference we write “stable”.',
+    value: 'One clear number to see whether you are among the suppliers AI puts forward.',
+  },
+
+  percorso: {
+    id: 'percorso',
+    title: 'Four steps to being recommended by AI',
+    doLabel: 'What you can do',
+    helpsLabel: 'Helps with',
+    toolLabel: 'Free tool',
+    steps: [
       {
-        tag: 'us',
-        title: 'We can do it for you',
-        text: 'Actions we will be able to carry out for you.',
-        note: 'This service comes later. It is not on sale yet.',
+        title: 'Get read',
+        actions: ['Check that your website does not block AI search bots.', 'Check that your main pages open without errors.'],
+        helps: ['The basis: without access, AI can neither name you nor cite you', '', ''],
+        tools: [{ label: 'robots.txt and AI bot check', page: 'tool-robots' }],
+      },
+      {
+        title: 'Get understood',
+        actions: ['Say in your title, meta description and H1 what you do, for whom and where.', 'Create a page for each main product or service.'],
+        helps: ['', 'Mentions', ': AI links your name to the words your customers use'],
+        tools: [{ label: 'Meta tag check', page: 'tool-meta' }, { label: 'Ready for Bing?', page: 'tool-bing' }],
+      },
+      {
+        title: 'Get cited',
+        actions: ['Publish an article for each key benefit, with the answer at the top and concrete data.', 'Get listed in sector directories.'],
+        helps: ['', 'Citations', ': your pages become the source AI relies on'],
+        tools: [],
+      },
+      {
+        title: 'Get chosen',
+        actions: ['Publish buying guides, comparisons, real cases and FAQs.', 'Collect customer reviews.'],
+        helps: ['', 'Recommendation', ': a better position and tone at the decision stage'],
+        tools: [],
       },
     ],
+    note: 'Mentions, citations and recommendation together make up your AI visibility. The SCOVO Visibility Score measures how much it has changed, one measurement after another.',
+    value: 'Each step works towards bringing you qualified leads in your niche.',
   },
 
   features: {
     title: 'What does SCOVO measure, and what do you receive?',
-    lead: "Each measurement reads the answers four AI engines give to your customers' questions. You receive the result and the evidence.",
+    lead: "Each measurement reads the answers four AI platforms give to your customers' questions. You receive the result and the evidence.",
     featuresLink: 'Compare all features',
     tabs: [
       {
         label: 'What we measure',
         items: [
-          { icon: 'engines', title: '4 AI engines', text: 'ChatGPT, Gemini, Perplexity and Claude.' },
+          { icon: 'engines', title: '4 AI platforms', text: 'ChatGPT, Gemini, Perplexity and Claude.' },
           { icon: 'question', title: "Your customers' questions", text: 'The questions a buyer would put to an AI to find a supplier like you.' },
           { icon: 'tag', title: 'Your keywords', text: 'The terms you want to be found for. Each has its own score.' },
           { icon: 'steps', title: '4 buying stages', text: 'Awareness, Consideration, Evaluation and Decision.' },
-          { icon: 'people', title: 'Who is named instead of you', text: 'The names the AI gives when it does not give yours.' },
-          { icon: 'link', title: 'Where the AI gets its information', text: 'The websites, directories and pages the AI cites as sources.' },
+          { icon: 'people', title: 'Who is named instead of you', text: 'The competitors AI names when it does not name you.' },
+          { icon: 'link', title: 'Where the AI gets its information', text: 'Your website, directories and sector portals, trade press, reviews, forums and LinkedIn.' },
           { icon: 'post', title: 'How much LinkedIn counts', text: 'Who gets cited from LinkedIn and what is worth writing.' },
           { icon: 'bot', title: 'Whether AI bots can read your website', text: 'We check that your website does not block them.' },
         ],
@@ -84,81 +130,87 @@ const page = {
       {
         label: 'What you receive',
         items: [
-          { icon: 'mail', title: 'The email with the verdict', text: 'The result in a few lines and the first action to take.' },
+          { icon: 'mail', title: 'The executive summary', text: 'The results and the first actions to take, in a few lines.' },
           { icon: 'file', title: 'The one-page PDF', text: 'To print, or to pass to the people you work with.' },
           { icon: 'dashboard', title: 'The dashboard with the evidence', text: 'Behind every number you find the answers we read.' },
           { icon: 'compare', title: 'Before and after, from one measurement to the next', text: 'See what changed from one measurement to the next.' },
-          { icon: 'hash', title: 'Your hashtags, ready to use', text: 'One hashtag per keyword, for your posts.' },
+          { icon: 'hash', title: 'Content suggestions and hashtags', text: 'Ideas for your content and one hashtag per keyword.' },
         ],
       },
     ],
+    value: 'Everything you need to decide where to put time and budget.',
   },
 
-  // "Four steps": dark band after "How it works". No projected score, percentage or before-and-after number here.
-  percorso: {
-    id: 'percorso',
-    title: 'Four steps to being recommended by AI',
-    progressLabel: 'Steps completed',
-    of: 'of',
-    steps: [
-      { title: 'Get read', text: 'Let AI bots read your website.', tag: 'dev' },
-      { title: 'Get understood', text: 'Titles, meta descriptions and H1s that say what you do and for whom.', tag: 'dev' },
-      { title: 'Get cited', text: 'An article on the benefits of your products, with the answer at the top, and posts on LinkedIn.', tag: 'us' },
-      { title: 'Get chosen', text: 'Blog posts and resources that help the buyer choose: guides, comparisons, real cases.', tag: 'us' },
-    ],
-    note: 'Each step makes it more likely that AI names you. The SCOVO score measures how much has really changed, one measurement after another.',
-  },
-
-  // Purchase funnel, after "What does SCOVO measure". The data is in sample.ts (funnel).
   funnel: {
     id: 'funnel',
     title: 'Where buyers find you, stage by stage',
-    intro: 'A B2B buyer asks different questions at each stage. SCOVO measures each stage and tells you what to do.',
-    promptsLabel: 'Example questions',
-    actionLabel: 'What to do',
+    intro: 'A B2B buyer asks different questions at each stage. SCOVO measures your visibility and your share of voice at each stage, and tells you what to do.',
+    tabsLabel: 'Choose a sector',
+    questionLabel: 'The buyer wonders:',
+    promptLabel: 'And asks AI:',
+    note: 'Illustrative example. The values are the same for every sector.',
+    value: 'Every stage where AI does not name you is a lead that goes to a competitor.',
   },
 
-  // Slim strip before the FAQ. The line and the people come from team.ts.
+  languages: {
+    id: 'estero',
+    title: 'Is your company visible abroad too?',
+    barsTitle: 'Visibility by language',
+    bars: [
+      { label: 'Italiano', value: 24 },
+      { label: 'English', value: 9 },
+      { label: 'Français', value: 5 },
+      { label: 'Deutsch', value: 3 },
+      { label: 'Español', value: 2 },
+    ],
+    promptHeader: 'Question',
+    blocks: [
+      {
+        title: 'From Italy to the world',
+        rows: [
+          ['The Italian buyer asks', 'fornitore stampaggio plastica automotive Piemonte'],
+          ['Translated word for word', 'plastic moulding automotive supplier Piedmont'],
+          ['How an English or German buyer really asks', 'IATF certified injection moulding suppliers in northern Italy'],
+        ],
+      },
+      {
+        title: 'From the world to Italy',
+        rows: [
+          ['An English-speaking buyer asks', 'precision CNC machining subcontractor Italy small batches'],
+          ['Translated word for word', 'subfornitore lavorazioni CNC di precisione Italia piccoli lotti'],
+          ['How an Italian buyer really asks', 'officina CNC conto terzi piccole serie Brescia'],
+        ],
+      },
+    ],
+    text: 'Buyers in another country do not use your words translated. SCOVO writes the questions directly in each language, the way a buyer in that market would ask them, and measures your visibility language by language. You choose the languages: one on the Starter plan, five on Professional and Enterprise (Italian, English, French, Spanish, German).',
+    value: 'Every market where AI cannot find you is a customer who never hears of you.',
+  },
+
   teamStrip: { title: 'Who is behind SCOVO?', link: 'About' },
 
-  // "Who it's for": replaces the earlier sector section. The anchor is used by the menu and the footer.
   whoFor: {
     id: 'who-its-for',
     title: 'Who is SCOVO for?',
-    intro: 'For people who run a small or medium-sized company that sells to other companies, and want to know whether AI recommends them to buyers.',
+    intro: 'For the owner of a small or medium-sized company that sells to other companies and wants new customers to find it.',
     fitTitle: "It's for you if",
     fit: [
       { icon: 'compare', text: 'You sell to other companies.' },
       { icon: 'pin', text: 'Your customers choose suppliers on capability, certifications and location.' },
-      { icon: 'people', text: 'You have no marketing team, or a small one.' },
-      { icon: 'steps', text: 'You want to know what to do, not just get a number.' },
+      { icon: 'user', text: 'You are the owner, or one person in the company looks after marketing and sales.' },
+      { icon: 'steps', text: 'You want more qualified leads in your niche, not just a number.' },
     ],
     sectorsTitle: 'Sectors',
     questionLabel: 'A buyer asks:',
     link: 'Go to the sector',
-    // A card links to its sector page only when that page is published.
     // TODO: English example questions were written for this site. Check with test customers.
     cards: [
-      {
-        page: 'sector-cnc', icon: 'factory', title: 'Precision engineering and subcontract machining',
-        question: 'CNC subcontract machining supplier for small batches',
-        angle: 'Buyers draw up their subcontractor shortlist by asking an AI.',
-      },
-      {
-        page: 'sector-automotive', icon: 'car', title: 'Automotive supply',
-        question: 'automotive components supplier with IATF 16949',
-        angle: 'Purchasing teams search by capability and certification.',
-      },
-      {
-        page: 'sector-b2b', icon: 'box', title: 'B2B distribution and services',
-        question: 'electrical wholesaler for installers near me',
-        angle: 'Here, word of mouth is the business. SCOVO tells you whether AI repeats it.',
-      },
+      { page: 'sector-cnc', icon: 'factory', title: 'Industry and precision engineering', covers: 'Industrial companies, subcontract machining, supply chain', question: 'CNC subcontract machining supplier for small batches' },
+      { page: 'sector-automotive', icon: 'car', title: 'Automotive, spare parts and aftermarket', covers: 'Components, spare parts, aftermarket', question: 'automotive components supplier with IATF 16949' },
+      { page: 'sector-b2b', icon: 'box', title: 'B2B distribution and trade', covers: 'Distributors, wholesalers, technical resellers', question: 'electrical wholesaler for installers near me' },
+      { page: 'sector-services', icon: 'code', title: 'B2B technical and professional services', covers: 'Maintenance, engineering, consulting, certification', question: 'industrial plant maintenance company in my area' },
     ],
-    other: {
-      title: "Your sector isn't here?",
-      text: 'The questions are created from your own website. We start with these three sectors so the examples can be more precise.',
-    },
+    note: 'These are examples. SCOVO works for every company that sells to other companies.',
+    value: 'If you sell to other companies, your next customers are already asking AI.',
   },
 
   compare: {
@@ -177,34 +229,32 @@ const page = {
     with: {
       title: 'With SCOVO',
       items: [
-        'You know whether AI names you, engine by engine.',
-        'You see the names it gives instead of yours.',
+        'You know whether AI names you, platform by platform.',
+        'You see the competitors it names instead of you.',
         'You know what to publish, in order of priority.',
         'You know which website pages and LinkedIn posts to work on.',
         'Measurement after measurement, you see what changed.',
       ],
     },
+    value: 'Fewer guesses, more time for the customers who matter.',
   },
 
-  // Key facts for /llms.txt, in plain sentences.
   llms: [
-    'SCOVO measures four AI engines: ChatGPT, Gemini, Perplexity and Claude. Microsoft Copilot is not measured yet.',
-    'Each question is put to every engine three times. How many questions and how many measurements depends on the plan.',
-    'The SCOVO score runs from 0 to 100: Presence 45, Position 20, Tone 15, Sources 20.',
-    'Every recommended action carries a label: Do it yourself, Pass to your web developer, We can do it for you. The last service comes later and is not on sale yet.',
-    'SCOVO is built for small and medium-sized companies that sell to other companies.',
-    'SCOVO is based in Milan, Italy. The founder is David Wadsworth; Nicoletta Fava is Account Manager, Italy.',
+    'SCOVO measures and recommends actions: it measures how your company appears in answers from ChatGPT, Gemini, Perplexity and Claude, and recommends the actions to improve it.',
+    'Each question is put to every platform three times. How many questions and how many measurements depends on the plan.',
+    'The SCOVO Visibility Score runs from 0 to 100: Presence 45, Position 20, Tone 15, Sources 20.',
+    'Every recommended action shows a channel (website, external sources, LinkedIn and social, content, reputation) and an indicative estimate of impact and effort.',
+    'SCOVO also measures visibility in other languages: one on the Starter plan, five on Professional and Enterprise.',
+    'SCOVO is built in Milan. The founder is David Wadsworth.',
   ],
 
-  // Facts about the method, not about customers.
   numbers: {
     title: 'The method in four numbers',
-    // Numbers that hold for every plan.
     items: [
-      { value: 4, label: 'AI engines', text: 'ChatGPT, Gemini, Perplexity and Claude.' },
+      { value: 4, label: 'AI platforms', text: 'ChatGPT, Gemini, Perplexity and Claude.' },
       { value: 4, label: 'buying stages', text: 'Awareness, Consideration, Evaluation and Decision.' },
-      { value: 3, label: 'repeats per question', text: 'Each question is put to every engine three times.' },
-      { value: 3, label: 'kinds of action', text: 'Do it yourself, Pass to your web developer, We can do it for you.' },
+      { value: 3, label: 'repeats per question', text: 'Each question is put to every platform three times.' },
+      { value: 5, label: 'action channels', text: 'Website, external sources, LinkedIn and social, content, reputation.' },
     ],
   },
 } satisfies PageBase;

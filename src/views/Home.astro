@@ -1,43 +1,41 @@
 ---
+// Homepage, 2 Dec 2026. Section order and backgrounds alternate white and sand; the only dark band is the footer.
 import Layout from '../components/Layout.astro';
 import Section from '../components/Section.astro';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import Testimonials from '../components/Testimonials.astro';
+import Photo from '../components/Photo.astro';
 import MockSummary from '../components/mock/MockSummary.astro';
 import MockScore from '../components/mock/MockScore.astro';
 import MockActions from '../components/mock/MockActions.astro';
-import ActionTag from '../components/mock/ActionTag.astro';
+import ScoreGauge from '../components/mock/ScoreGauge.astro';
+import ShareDonut from '../components/mock/ShareDonut.astro';
 import MiniDonut from '../components/mock/MiniDonut.astro';
-import Photo from '../components/Photo.astro';
-import { href, isPublished, sample, site, team, faq } from '../lib/pages';
+import ActionMeta from '../components/mock/ActionMeta.astro';
+import Bar from '../components/mock/Bar.astro';
+import { href, isPublished, sample, site, team, faq, people } from '../lib/pages';
 
 const { page } = Astro.props;
-const { hero, intro, product, actions, features, whoFor, compare, numbers, percorso, funnel, teamStrip } = page;
+const { hero, benefits, search, product, example, percorso, features, funnel, languages, whoFor, compare, numbers, teamStrip } = page;
 // FAQPage JSON-LD, built from the same file as the visible questions.
 const faqLd = { '@type': 'FAQPage', mainEntity: faq.home.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-// Funnel shape: each stage's band narrows a little more. Insets in % of the band, at its two ends.
-const insets = [0, 9, 18, 27, 36];
-// Four steps: hovering or focusing a step fills the progress bar up to its mark. CSS only.
-const stepCss = percorso.steps.map((_: unknown, i: number) =>
-  Array.from({ length: i + 1 }, (_, j) => `#percorso:has([data-step="${i + 1}"]:is(:hover,:focus-visible)) [data-seg="${j + 1}"]`).join(',') + '{background:var(--color-orange)}' +
-  `#percorso:has([data-step="${i + 1}"]:is(:hover,:focus-visible)) [data-mark="${i + 1}"]{color:var(--color-white);font-weight:700}`
-).join('');
+// Vertical funnel: each band is narrower than the one above. Insets in % at the band's top and bottom.
+const insets = [0, 6, 12, 18, 24];
 const linkTo = (to: { page?: string; anchor?: string }) => (to.page ? (isPublished(to.page) ? href(to.page) : undefined) : to.anchor);
-const exampleFor = (tag: string) => sample.actions.find((a) => a.tag === tag)?.text;
+const q = (t: string) => `${site.labels.quotes[0]}${t}${site.labels.quotes[1]}`;
 ---
 <Layout page={page} jsonLd={[faqLd]}>
-  {/* 2. Hero */}
+  {/* Hero */}
   <section class="on-blue bg-blue text-white">
-    <div class="container-x grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24">
+    <div class="container-x grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
       <div>
-        {/* The descriptor: what SCOVO is, in one line. Capitals come from CSS; the text stays in sentence case for readers and AI. */}
-        <p class="mb-4 text-sm font-bold uppercase tracking-[0.12em] text-white">{site.descriptor}</p>
-        <h1 class="h1">{hero.h1}</h1>
+        {/* The highlighted words are underlined in orange. Orange text on Scientific Blue is 1.5:1 and fails contrast. */}
+        <h1 class="h1">{hero.h1[0]}<span class="underline decoration-orange decoration-[0.09em] underline-offset-[0.14em]">{hero.h1[1]}</span>{hero.h1[2]}</h1>
         <p class="lead mt-6 max-w-xl">{hero.sub}</p>
         <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Button href="#demo">{site.ctaLabel}</Button>
+          <Button href="#demo">{hero.cta}</Button>
           <a href="#esempio" class="link inline-flex min-h-12 items-center gap-2 font-bold">{hero.exampleLink}<Icon name="arrow" size={20} class="rotate-90" /></a>
         </div>
       </div>
@@ -45,19 +43,33 @@ const exampleFor = (tag: string) => sample.actions.find((a) => a.tag === tag)?.t
     </div>
   </section>
 
-  {/* 3. Intro */}
-  <section class="section-y bg-white">
-    <div class="container-x">
-      <div class="mx-auto max-w-3xl">
-        <h2 class="h2 text-center text-blue">{intro.title}</h2>
-        <p class="lead mt-6">{intro.text}</p>
-      </div>
-    </div>
-  </section>
+  {/* Why it matters for your business */}
+  <Section bg="sand" title={benefits.title}>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {benefits.items.map((b: any) => (
+        <li class="card border-t-[3px] !border-t-orange">
+          <span class="circle"><Icon name={b.icon} /></span>
+          <h3 class="h3 mt-4">{b.title}</h3>
+          <p class="mt-2 text-base leading-snug">{b.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
 
-  {/* 4. Two product cards */}
-  <Section bg="sand" id="cosa-fa" title={product.title} lead={product.lead}>
-    <div id="esempio" class="grid gap-6 lg:grid-cols-2">
+  {/* The new way B2B buyers find suppliers (replaces "Passaparola Digitale") */}
+  <Section title={search.title}>
+    <p class="lead max-w-3xl">{search.text}</p>
+    <p class="value-line">{search.value}</p>
+  </Section>
+
+  {/* SCOVO measures and recommends actions */}
+  <Section bg="sand" id="cosa-fa" title={product.title} lead={product.intro}>
+    <ul class="mb-10 grid gap-4 md:grid-cols-3">
+      {product.points.map((p: any) => (
+        <li class="flex items-start gap-3"><span class="circle !h-11 !w-11 flex-none"><Icon name={p.icon} size={22} /></span><span class="pt-2 font-bold leading-snug">{p.text}</span></li>
+      ))}
+    </ul>
+    <div class="grid gap-6 lg:grid-cols-2">
       {product.cards.map((c: any) => (
         <Card class="flex flex-col">
           <h3 class="h3">{c.title}</h3>
@@ -67,72 +79,66 @@ const exampleFor = (tag: string) => sample.actions.find((a) => a.tag === tag)?.t
         </Card>
       ))}
     </div>
+    <p class="value-line">{product.value}</p>
   </Section>
 
-  {/* 5. Three kinds of action */}
-  <Section id="come-funziona" title={actions.title} lead={actions.lead}>
-    <ol class="grid gap-6 lg:grid-cols-3">
-      {actions.cards.map((c: any, i: number) => (
-        <Card as="li" class="flex flex-col">
-          <span class="circle" aria-hidden="true">{i + 1}</span>
-          <h3 class="h3 mt-4">{c.title}</h3>
-          <p class="mt-2">{c.text}</p>
-          {c.note && <p class="mt-3 border-l-4 border-orange pl-3 font-bold">{c.note}</p>}
-          <div class="mt-auto pt-6">
-            <div class="rounded-lg bg-sand p-4">
-              <p class="flex flex-wrap items-center gap-2 text-[0.8125rem] font-bold">{actions.exampleLabel} <ActionTag tag={c.tag} /></p>
-              <p class="mt-2 text-base leading-snug">{exampleFor(c.tag)}</p>
-            </div>
-          </div>
-        </Card>
-      ))}
-    </ol>
-    <p class="small mt-4">{sample.disclaimer}</p>
-  </Section>
-
-  {/* 5b. Four steps to being recommended: charcoal band. No projected score, percentage or before-and-after number. */}
-  <section id={percorso.id} class="section-y on-dark bg-charcoal text-white" aria-labelledby="percorso-title">
-    <div class="container-x">
-      <h2 id="percorso-title" class="h2 max-w-3xl text-white">{percorso.title}</h2>
-      <div class="mt-10 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-        <ol class="space-y-3">
-          {percorso.steps.map((s: any, i: number) => (
-            <li data-step={i + 1} tabindex="0" class="flex gap-4 rounded-xl border border-white/15 p-4 outline-offset-2 transition-colors hover:border-white/60 focus-visible:border-white/60">
-              <span class="circle !h-11 !w-11 flex-none" aria-hidden="true">{i + 1}</span>
-              <div>
-                <h3 class="text-[1.1875rem] font-bold leading-snug">{s.title}</h3>
-                <p class="mt-1 text-white/85">{s.text}</p>
-                <p class="mt-2"><ActionTag tag={s.tag} /></p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <figure class="self-center">
-          <figcaption class="mb-4 font-bold">{percorso.progressLabel}</figcaption>
-          <div class="flex gap-1.5" aria-hidden="true">
-            {percorso.steps.map((_: unknown, i: number) => <span data-seg={i + 1} class="h-4 flex-1 rounded-full bg-white/25 transition-colors"></span>)}
-          </div>
-          <ol class="mt-3 grid grid-cols-4 gap-1.5 text-center text-sm text-white/85">
-            {percorso.steps.map((_: unknown, i: number) => <li data-mark={i + 1}>{i + 1} {percorso.of} {percorso.steps.length}</li>)}
-          </ol>
-        </figure>
-      </div>
-      <p class="mt-10 max-w-3xl text-white/85">{percorso.note}</p>
+  {/* How AI sees you: the visibility score gauge and the share-of-voice donut, side by side */}
+  <Section id={example.id} title={example.title} center>
+    <div class="mx-auto grid max-w-[54rem] gap-6 md:grid-cols-2">
+      <Card class="flex flex-col">
+        <h3 class="h3 text-center">{sample.labels.scoreName}</h3>
+        <div class="mt-4 flex-1"><ScoreGauge drivers /></div>
+        <p class="small mt-4 text-center">{sample.disclaimer}</p>
+      </Card>
+      <Card class="flex flex-col">
+        <h3 class="h3 text-center">{sample.share.title}</h3>
+        <div class="mt-4 flex-1"><ShareDonut /></div>
+        <p class="small mt-4 text-center">{sample.disclaimer}</p>
+      </Card>
     </div>
-  </section>
-  <style set:html={stepCss}></style>
+    <p class="mx-auto mt-6 max-w-[54rem] text-center">{example.note}</p>
+    <p class="value-line text-center">{example.value}</p>
+  </Section>
 
-  {/* 6. Tabbed feature grids. Both panels are in the HTML; the script only turns them into tabs. */}
-  <Section bg="sand" title={features.title} lead={features.lead}>
-    <div data-tabs>
-      <div role="tablist" aria-label={features.title} class="mb-10 hidden w-fit rounded-full border border-charcoal/60 bg-white p-1" data-tablist>
+  {/* Four steps to being recommended: on sand, no gauge, no tags */}
+  <Section bg="sand" id={percorso.id} title={percorso.title}>
+    <ol class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+      {percorso.steps.map((s: any, i: number) => {
+        const tools = s.tools.filter((t: any) => isPublished(t.page));
+        return (
+          <li class="card flex flex-col">
+            {/* White on orange: bold and 20 px, so it counts as large text. */}
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-orange text-[1.25rem] font-bold text-white" aria-hidden="true">{i + 1}</span>
+            <h3 class="h3 mt-4 text-blue">{s.title}</h3>
+            <p class="mt-3 text-[0.8125rem] font-bold uppercase tracking-wide">{percorso.doLabel}</p>
+            <ul class="mt-1.5 list-disc space-y-1.5 pl-5 text-base leading-snug">{s.actions.map((a: string) => <li>{a}</li>)}</ul>
+            <p class="mt-4 text-[0.8125rem] font-bold uppercase tracking-wide">{percorso.helpsLabel}</p>
+            <p class="mt-1.5 text-base leading-snug">{s.helps[0]}{s.helps[1] && <strong>{s.helps[1]}</strong>}{s.helps[2]}</p>
+            {tools.length > 0 && (
+              <div class="mt-auto pt-4">
+                <p class="text-[0.8125rem] font-bold uppercase tracking-wide">{percorso.toolLabel}</p>
+                <ul class="mt-1">{tools.map((t: any) => <li><a class="link inline-block py-1" href={href(t.page)}>{t.label}</a></li>)}</ul>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+    <p class="mt-8 max-w-3xl">{percorso.note}</p>
+    <p class="value-line">{percorso.value}</p>
+  </Section>
+
+  {/* What SCOVO measures and what you receive. Both panels are in the HTML; the script turns them into tabs. */}
+  <Section title={features.title} lead={features.lead}>
+    <div data-tabs="feat">
+      <div role="tablist" aria-label={features.title} class="mb-10 hidden w-fit flex-wrap gap-1 rounded-full border border-charcoal/60 bg-white p-1" data-tablist>
         {features.tabs.map((t: any, i: number) => (
-          <button type="button" role="tab" id={`tab-${i}`} aria-controls={`panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+          <button type="button" role="tab" id={`feat-tab-${i}`} aria-controls={`feat-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
             class="min-h-11 cursor-pointer rounded-full px-5 font-bold aria-selected:bg-blue aria-selected:text-white">{t.label}</button>
         ))}
       </div>
       {features.tabs.map((t: any, i: number) => (
-        <div id={`panel-${i}`} role="tabpanel" aria-labelledby={`tab-${i}`} tabindex="0" class:list={[i > 0 && 'mt-14']} data-panel>
+        <div id={`feat-panel-${i}`} role="tabpanel" aria-labelledby={`feat-tab-${i}`} tabindex="0" class:list={[i > 0 && 'mt-14']} data-panel>
           <h3 class="h3 mb-6" data-panel-title>{t.label}</h3>
           <ul class:list={['grid gap-6 sm:grid-cols-2', t.items.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4']}>
             {t.items.map((item: any) => (
@@ -146,90 +152,125 @@ const exampleFor = (tag: string) => sample.actions.find((a) => a.tag === tag)?.t
         </div>
       ))}
     </div>
-    {isPublished('features') && <p class="mt-8"><a class="link-strong inline-flex items-center gap-1.5 py-1 text-[1.1875rem] font-bold text-blue underline" href={href('features')}>{features.featuresLink}<Icon name="arrow" size={18} /></a></p>}
+    {isPublished('features') && <p class="mt-8"><a class="link inline-flex items-center gap-1.5 py-1 text-[1.1875rem] font-bold" href={href('features')}>{features.featuresLink}<Icon name="arrow" size={18} /></a></p>}
+    <p class="value-line">{features.value}</p>
   </Section>
 
-  {/* 6b. Purchase funnel: four stages in a narrowing funnel. A real list; every donut has a text alternative. */}
-  <Section id={funnel.id} title={funnel.title} lead={funnel.intro}>
-    <ol class="grid gap-6 lg:grid-cols-4 lg:gap-0">
-      {sample.funnel.map((s, i) => (
-        <li class="flex flex-col" style={`--fa:${insets[i]}%;--fb:${insets[i + 1]}%`}>
-          <div class="funnel-band bg-blue text-white"><h3 class="text-[1.1875rem] font-bold">{s.name}</h3></div>
-          <div class="card mt-3 flex flex-1 flex-col !p-5 lg:mx-1.5">
-            <p class="font-bold leading-snug">{s.buyer}</p>
-            <p class="mt-4 text-[0.8125rem] font-bold">{funnel.promptsLabel}</p>
-            <ul class="mt-1.5 space-y-1.5 text-[0.9375rem] leading-snug">
-              {s.prompts.map((q) => <li>{site.labels.quotes[0]}{q}{site.labels.quotes[1]}</li>)}
-            </ul>
-            <div class="mt-5 flex justify-center gap-6">
-              <MiniDonut kind="score" value={s.score} stage={s.name} />
-              <MiniDonut kind="voice" value={s.voice} stage={s.name} />
-            </div>
-            <div class="mt-5 rounded-lg bg-sand p-3.5 lg:mt-auto">
-              <p class="flex flex-wrap items-center gap-2 text-[0.8125rem] font-bold">{funnel.actionLabel} <ActionTag tag={s.action.tag} /></p>
-              <p class="mt-1.5 text-[0.9375rem] leading-snug">{s.action.text}</p>
-            </div>
-          </div>
-        </li>
+  {/* Purchase funnel: vertical, one tab per sector. Each panel is an ordered list of four stages. */}
+  <Section bg="sand" id={funnel.id} title={funnel.title} lead={funnel.intro}>
+    <div data-tabs="sector">
+      <div role="tablist" aria-label={funnel.tabsLabel} class="mb-8 hidden flex-wrap gap-2" data-tablist>
+        {sample.funnel.sectors.map((s, i) => (
+          <button type="button" role="tab" id={`sector-tab-${i}`} aria-controls={`sector-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+            class="min-h-11 cursor-pointer rounded-full border border-charcoal/60 bg-white px-4 text-[0.9375rem] font-bold aria-selected:border-blue aria-selected:bg-blue aria-selected:text-white">{s.name}</button>
+        ))}
+      </div>
+      {sample.funnel.sectors.map((sector, si) => (
+        <div id={`sector-panel-${si}`} role="tabpanel" aria-labelledby={`sector-tab-${si}`} tabindex="0" class:list={[si > 0 && 'mt-14']} data-panel>
+          <h3 class="h3 mb-6" data-panel-title>{sector.name}</h3>
+          <ol class="space-y-3">
+            {sample.funnel.stages.map((st, i) => (
+              <li class="grid gap-0 lg:grid-cols-[17rem_1fr] lg:gap-5" style={`--fa:${insets[i]}%;--fb:${insets[i + 1]}%`}>
+                <div class="funnel-band bg-blue text-white"><h4 class="text-[1.1875rem] font-bold">{st.name}</h4></div>
+                <div class="card mt-2 flex flex-col gap-5 !p-5 sm:flex-row sm:items-start lg:mt-0">
+                  <div class="flex flex-none justify-center gap-3">
+                    <MiniDonut kind="score" value={st.score} stage={st.name} />
+                    <MiniDonut kind="voice" value={st.voice} stage={st.name} />
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[0.8125rem] font-bold">{funnel.questionLabel}</p>
+                    <p class="mt-1 leading-snug">{sector.items[i].question}</p>
+                    <p class="mt-3 text-[0.8125rem] font-bold">{funnel.promptLabel}</p>
+                    <p class="mt-1 rounded-md border-l-4 border-orange bg-sand px-3 py-2 text-[0.9375rem] leading-snug">{q(sector.items[i].prompt)}</p>
+                    <div class="mt-3 rounded-lg border border-l-4 border-grey/50 !border-l-orange p-3">
+                      <p class="text-[0.9375rem] leading-snug">{st.action.text}</p>
+                      <div class="mt-2"><ActionMeta action={st.action} /></div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       ))}
-    </ol>
-    <p class="small mt-4">{sample.disclaimer}</p>
+    </div>
+    <p class="small mt-4">{funnel.note}</p>
+    <p class="value-line">{funnel.value}</p>
   </Section>
 
-  {/* 7. Per chi è: who SCOVO is for, then the sector cards. A card links to its sector page only when that page is published. */}
-  <Section id={whoFor.id} title={whoFor.title} lead={whoFor.intro}>
+  {/* Multilingual visibility */}
+  <Section id={languages.id} title={languages.title}>
+    <div class="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+      <Card>
+        <h3 class="h3">{languages.barsTitle}</h3>
+        <div class="mt-4 space-y-3">{languages.bars.map((b: any) => <Bar label={b.label} value={b.value} max={30} suffix="%" />)}</div>
+        <p class="small mt-4">{sample.disclaimer}</p>
+      </Card>
+      <div class="space-y-6">
+        {languages.blocks.map((blk: any) => (
+          <div class="card overflow-hidden !p-0">
+            <table class="w-full text-left text-base">
+              <caption class="bg-sand px-5 py-3 text-left font-bold">{blk.title}</caption>
+              <tbody>
+                {blk.rows.map((row: string[], i: number) => (
+                  <tr class="border-t border-grey/40">
+                    <th scope="row" class="w-[45%] px-5 py-3 align-top font-normal">{row[0]}</th>
+                    <td class:list={['px-5 py-3 align-top leading-snug', i === 2 && 'border-l-4 border-l-orange font-bold']}>{q(row[1])}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+    </div>
+    <p class="mt-8 max-w-3xl">{languages.text}</p>
+    <p class="value-line">{languages.value}</p>
+  </Section>
+
+  {/* Who it's for: owners first, four sectors */}
+  <Section bg="sand" id={whoFor.id} title={whoFor.title} lead={whoFor.intro}>
     <h3 class="h3">{whoFor.fitTitle}</h3>
     <ul class="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
       {whoFor.fit.map((p: any) => (
-        <li class="flex items-start gap-3">
-          <span class="circle !h-11 !w-11"><Icon name={p.icon} size={22} /></span>
-          <span class="pt-2 font-bold leading-snug">{p.text}</span>
-        </li>
+        <li class="flex items-start gap-3"><span class="circle !h-11 !w-11 flex-none"><Icon name={p.icon} size={22} /></span><span class="pt-2 font-bold leading-snug">{p.text}</span></li>
       ))}
     </ul>
-
     <h3 class="sr-only">{whoFor.sectorsTitle}</h3>
     <ul class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
       {whoFor.cards.map((c: any) => (
         <Card as="li" class="flex flex-col">
           <span class="circle"><Icon name={c.icon} /></span>
           <h4 class="h3 mt-4">{c.title}</h4>
-          <div class="mt-4 rounded-lg bg-sand p-4">
+          <p class="mt-2 text-base leading-snug">{c.covers}</p>
+          <div class="mt-4 rounded-lg border-l-4 border-orange bg-sand p-4">
             <p class="text-[0.8125rem] font-bold">{whoFor.questionLabel}</p>
-            <p class="mt-1 leading-snug">{site.labels.quotes[0]}{c.question}{site.labels.quotes[1]}</p>
+            <p class="mt-1 leading-snug">{q(c.question)}</p>
           </div>
-          <p class="mt-4 text-base leading-snug">{c.angle}</p>
           {isPublished(c.page) && <p class="mt-auto pt-5"><a class="link inline-flex items-center gap-1.5 py-1 font-bold" href={href(c.page)}>{whoFor.link}<span class="sr-only">: {c.title}</span><Icon name="arrow" size={18} /></a></p>}
         </Card>
       ))}
-      <Card as="li" class="flex flex-col !border-dashed !border-charcoal/50">
-        <span class="circle !bg-sand !text-blue ring-1 ring-blue"><Icon name="question" /></span>
-        <h4 class="h3 mt-4">{whoFor.other.title}</h4>
-        <p class="mt-2 text-base leading-snug">{whoFor.other.text}</p>
-        <p class="mt-auto pt-5"><a class="inline-flex items-center gap-1.5 py-1 font-bold text-blue underline underline-offset-[0.2em]" href="#demo">{site.ctaLabel}<Icon name="arrow" size={18} class="rotate-90" /></a></p>
-      </Card>
     </ul>
+    <p class="mt-6">{whoFor.note}</p>
+    <p class="value-line">{whoFor.value}</p>
   </Section>
 
-  {/* 8. Without / with */}
-  <Section bg="sand" title={compare.title} lead={compare.lead}>
+  {/* Without / with */}
+  <Section title={compare.title} lead={compare.lead}>
     <div class="grid gap-6 lg:grid-cols-2">
       <Card>
         <h3 class="h3 flex items-center gap-3"><Icon name="cross" />{compare.without.title}</h3>
-        <ul class="mt-5 space-y-3.5">
-          {compare.without.items.map((t: string) => <li class="flex gap-3"><Icon name="cross" size={22} class="mt-0.5 flex-none" /><span>{t}</span></li>)}
-        </ul>
+        <ul class="mt-5 space-y-3.5">{compare.without.items.map((t: string) => <li class="flex gap-3"><Icon name="cross" size={22} class="mt-0.5 flex-none" /><span>{t}</span></li>)}</ul>
       </Card>
       <Card class="!border-2 !border-blue">
         <h3 class="h3 flex items-center gap-3 text-blue"><Icon name="check" />{compare.with.title}</h3>
-        <ul class="mt-5 space-y-3.5">
-          {compare.with.items.map((t: string) => <li class="flex gap-3"><Icon name="check" size={22} class="mt-0.5 flex-none text-blue" /><span>{t}</span></li>)}
-        </ul>
+        <ul class="mt-5 space-y-3.5">{compare.with.items.map((t: string) => <li class="flex gap-3"><Icon name="check" size={22} class="mt-0.5 flex-none text-blue" /><span>{t}</span></li>)}</ul>
       </Card>
     </div>
+    <p class="value-line">{compare.value}</p>
   </Section>
 
-  {/* 9. Counter band. The real numbers are in the HTML; the count-up is an enhancement. */}
+  {/* Counter band. The real numbers are in the HTML; the count-up is an enhancement. */}
   <section class="on-blue bg-blue py-14 text-white lg:py-20" aria-labelledby="numeri-title">
     <div class="container-x">
       <h2 id="numeri-title" class="sr-only">{numbers.title}</h2>
@@ -245,18 +286,17 @@ const exampleFor = (tag: string) => sample.actions.find((a) => a.tag === tag)?.t
     </div>
   </section>
 
-  {/* 10. Testimonials: built, switched off while the list is empty. 11. Logo strip: left out. */}
-  <Testimonials />
+  <Testimonials bg="sand" />
 
-  {/* 11b. Team strip, before the FAQ. */}
+  {/* Team strip: the person shown on this site (showOn in team.ts). */}
   <section class="border-t border-grey/50 bg-white py-12 lg:py-14" aria-labelledby="team-strip-title">
-    <div class="container-x grid items-center gap-8 lg:grid-cols-[1.2fr_1fr_auto]">
+    <div class="container-x grid items-center gap-8 lg:grid-cols-[1.4fr_1fr_auto]">
       <div>
         <h2 id="team-strip-title" class="h3 text-blue">{teamStrip.title}</h2>
         <p class="mt-2">{team.line}</p>
       </div>
       <ul class="flex flex-wrap gap-x-8 gap-y-4">
-        {team.people.map((p) => (
+        {people.map((p) => (
           <li class="flex items-center gap-3">
             <Photo person={p} size={56} />
             <p class="leading-snug"><strong class="block">{p.name}</strong><span class="text-base">{p.role}</span></p>
@@ -267,7 +307,7 @@ const exampleFor = (tag: string) => sample.actions.find((a) => a.tag === tag)?.t
     </div>
   </section>
 
-  {/* 11c. FAQ: questions from src/content/<locale>/faq.ts, with FAQPage JSON-LD from the same file. */}
+  {/* FAQ: questions from src/content/<locale>/faq.ts, with FAQPage JSON-LD from the same file. */}
   <Section id="faq" bg="sand" title={faq.title}>
     <div class="max-w-3xl border-t border-grey/60">
       {faq.home.map((f) => (
@@ -284,14 +324,14 @@ const exampleFor = (tag: string) => sample.actions.find((a) => a.tag === tag)?.t
 </Layout>
 
 <script>
-  // Tabs
+  // Tabs (features and funnel sectors). All panels are in the HTML; without JavaScript they show one after another.
   document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
     const list = root.querySelector<HTMLElement>('[data-tablist]')!;
     const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role=tab]')];
-    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const panels = [...root.querySelectorAll<HTMLElement>(':scope > [data-panel]')];
     list.classList.remove('hidden');
     list.classList.add('flex');
-    root.querySelectorAll('[data-panel-title]').forEach((t) => t.classList.add('sr-only'));
+    panels.forEach((p) => p.querySelector('[data-panel-title]')?.classList.add('sr-only'));
     const select = (i: number, focus = false) => {
       tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
       panels.forEach((p, j) => { p.hidden = i !== j; p.classList.remove('mt-14'); });

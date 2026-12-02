@@ -72,6 +72,9 @@
   .h1 { font-size: 2.375rem; line-height: 1.2; letter-spacing: -0.02em; }
   .h2 { font-size: 1.875rem; line-height: 1.2; letter-spacing: -0.015em; }
   .h3 { font-size: 1.3125rem; line-height: 1.3; }
+  /* A short orange rule (40 x 3 px) above every section H2. Decorative. */
+  h2.h2::before { content: ''; display: block; width: 2.5rem; height: 3px; margin-bottom: 1rem; background: var(--color-orange); }
+  h2.h2.text-center::before { margin-inline: auto; }
   @media (min-width: 64rem) {
     .h1 { font-size: 3.75rem; line-height: 1.15; }
     .h2 { font-size: 2.75rem; line-height: 1.15; }
@@ -85,7 +88,7 @@
 
   /* Text link. Blue passes AA on white. On sand use .link-strong (bold, 19px) or keep links inside white cards. */
   .link { color: var(--color-blue); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-  .link:hover { text-decoration-thickness: 2px; }
+  .link:hover, .link:focus-visible { text-decoration-thickness: 2px; text-decoration-color: var(--color-orange); }
   .on-blue .link { color: var(--color-white); }
   .on-blue .card .link { color: var(--color-blue); }
 
@@ -93,6 +96,10 @@
   @media (min-width: 64rem) { .card { padding: 2rem; } }
 
   .circle { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 9999px; background: var(--color-blue); color: var(--color-white); font-weight: 700; flex: none; }
+
+  /* Short bold value line at the end of a homepage section: a statement of purpose, never a promised result. */
+  .value-line { margin-top: 2.5rem; max-width: 48rem; font-size: 1.1875rem; line-height: 1.4; font-weight: 700; }
+  .value-line.text-center { margin-inline: auto; }
 
   .chip-tbc { display: inline-block; padding: 0.1em 0.6em; border-radius: 9999px; background: color-mix(in srgb, var(--color-grey) 35%, white); color: var(--color-charcoal); font-size: 0.8125rem; font-weight: 400; white-space: nowrap; }
 
@@ -106,7 +113,9 @@
    CSS only, no scroll listeners. Off on narrow or short windows, where the footer would not fit. */
 .site-footer { background: var(--footer-bg); }
 .site-main { background: var(--color-white); }
-@media (min-width: 48rem) and (min-height: 43.75rem) {
+/* On from 1024 px wide when the window is at least 700 px tall; from 768 px wide only when it is at least 800 px tall,
+   because the footer is taller there (columns wrap). Below either, the footer stays in normal flow. */
+@media (min-width: 64rem) and (min-height: 43.75rem), (min-width: 48rem) and (min-height: 50rem) {
   .site-footer { position: sticky; bottom: 0; z-index: 0; }
   .site-main {
     position: relative;
@@ -125,16 +134,11 @@
   .site-main { box-shadow: none; }
 }
 
-/* Purchase funnel: each stage's band narrows. Top to bottom on phones, left to right on wide screens.
-   --fa and --fb are the insets at the band's two ends, set per stage in Home.astro. */
+/* Purchase funnel, vertical (2 Dec 2026): each stage's band is narrower than the one above.
+   --fa and --fb are the horizontal insets at the band's top and bottom, set per stage in Home.astro. */
 .funnel-band {
   display: flex; align-items: center; justify-content: center; text-align: center;
   min-height: 3.5rem; padding: 0.5rem calc(var(--fb) + 0.75rem);
   clip-path: polygon(var(--fa) 0, calc(100% - var(--fa)) 0, calc(100% - var(--fb)) 100%, var(--fb) 100%);
 }
-@media (min-width: 64rem) {
-  .funnel-band {
-    min-height: 6rem; padding: 0 0.75rem;
-    clip-path: polygon(0 calc(var(--fa) / 1.6), 100% calc(var(--fb) / 1.6), 100% calc(100% - var(--fb) / 1.6), 0 calc(100% - var(--fa) / 1.6));
-  }
-}
+@media (min-width: 64rem) { .funnel-band { min-height: 100%; } }

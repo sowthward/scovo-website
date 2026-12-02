@@ -73,7 +73,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   const parsed = parseTrialRequest(body);
   // A bot that fills the honeypot gets the same answer as a person, and nothing is sent.
   if (parsed.kind === 'spam') return respond(true, 200);
-  if (parsed.kind === 'invalid') return respond(false, 422, { error: 'invalid', fields: parsed.fields });
+  if (parsed.kind === 'invalid') return respond(false, 422, { error: 'invalid', fields: parsed.fields, errors: parsed.errors });
 
   try {
     await deliver(env, parsed.data);

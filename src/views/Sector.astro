@@ -7,8 +7,7 @@ import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
 import Testimonials from '../components/Testimonials.astro';
-import ActionTag from '../components/mock/ActionTag.astro';
-import { site } from '../lib/pages';
+import { site, sample } from '../lib/pages';
 const { page } = Astro.props;
 ---
 <Layout page={page}>
@@ -43,7 +42,7 @@ const { page } = Astro.props;
           <span class="circle" aria-hidden="true">{i + 1}</span>
           <div>
             <h3 class="h3">{g.gap}</h3>
-            <p class="mt-3"><ActionTag tag={g.tag} /></p>
+            <p class="mt-3"><span class="inline-flex rounded-full border border-blue bg-white px-2.5 py-0.5 text-[0.8125rem] font-bold text-blue">{sample.channels[g.channel as keyof typeof sample.channels]}</span></p>
             <p class="mt-2">{g.action}</p>
           </div>
         </Card>

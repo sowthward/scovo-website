@@ -33,9 +33,9 @@ const page = {
     title: 'Quali sono le lacune più comuni?',
     lead: 'Esempi tipici, ognuno con la sua azione.',
     items: [
-      { gap: 'Le zone servite non sono scritte.', action: 'Una pagina con province e comuni in cui lavori.', tag: 'dev' },
-      { gap: 'I marchi trattati sono solo in un catalogo PDF.', action: 'Un elenco dei marchi in una pagina del sito.', tag: 'dev' },
-      { gap: "Non compari negli elenchi locali che l'AI cita.", action: 'Chiedi di essere inserito negli elenchi citati nelle risposte.', tag: 'diy' },
+      { gap: 'Le zone servite non sono scritte.', action: 'Una pagina con province e comuni in cui lavori.', channel: 'site' },
+      { gap: 'I marchi trattati sono solo in un catalogo PDF.', action: 'Un elenco dei marchi in una pagina del sito.', channel: 'site' },
+      { gap: "Non compari negli elenchi locali che l'AI cita.", action: 'Chiedi di essere inserito negli elenchi citati nelle risposte.', channel: 'external' },
     ],
   },
 } satisfies PageBase;

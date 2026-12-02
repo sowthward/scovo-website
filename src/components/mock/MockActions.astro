@@ -1,17 +1,17 @@
 ---
-// "Cosa fare adesso": the short ranked list of actions.
+// "Cosa fare adesso": the short ranked list of actions, each with its channel and an impact/effort estimate.
 import Frame from './Frame.astro';
-import ActionTag from './ActionTag.astro';
+import ActionMeta from './ActionMeta.astro';
 import { sample } from '../../lib/pages';
 ---
 <Frame title={sample.labels.actions}>
   <ol class="space-y-3">
     {sample.actions.map((a, i) => (
-      <li class="flex gap-3 rounded-lg border border-grey/50 p-3.5">
-        <span class="circle !h-8 !w-8 text-[0.9375rem]" aria-hidden="true">{i + 1}</span>
+      <li class="flex gap-3 rounded-lg border border-l-4 border-grey/50 !border-l-orange p-3.5">
+        <span class="circle !h-8 !w-8 flex-none text-[0.9375rem]" aria-hidden="true">{i + 1}</span>
         <div>
-          <ActionTag tag={a.tag} />
-          <p class="mt-1.5 text-[0.9375rem] leading-snug">{a.text}</p>
+          <p class="text-[0.9375rem] leading-snug">{a.text}</p>
+          <div class="mt-2"><ActionMeta action={a} /></div>
         </div>
       </li>
     ))}

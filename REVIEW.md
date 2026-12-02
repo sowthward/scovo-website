@@ -420,3 +420,79 @@ Strings supplied in the change prompt are not listed: the team line, names and r
 - [ ] The FAQ uses "visibilità nell'AI" while the descriptor says "visibilità sull'AI". Pick one.
 - [ ] "Il cliente sta …" turns the prompt's short notes ("scoprendo chi fa cosa") into full sentences.
 
+## Added 2 Dec 2026 (final change prompt v1.1)
+
+Supplied wording is not listed: the descriptor, H1, support line, buttons, the four benefits, "La nuova ricerca dei fornitori B2B" and its text, the positioning line and the three points, the directory action, the band names, the change chips, the "Punti, non percentuali" line, "Per chi è" (intro, points, sectors, note), the funnel heading, intro, questions, prompts, actions and value line, the four steps (titles, actions, "Aiuta" lines, note), the multilingual section, the team line, the form labels and roles, "* campo obbligatorio", the features rows, the three Metodologia answers on weights and reliability, the FAQ on SEO, and the glossary terms "Punteggio di visibilità SCOVO" and "Executive Summary" (short texts).
+
+### Value lines at the end of each homepage section (written for this site)
+
+- [ ] Se l'AI non ti nomina, il cliente non ti trova.
+- [ ] Sai su cosa lavorare per farti trovare da nuovi clienti.
+- [ ] Un numero chiaro per capire se sei tra i fornitori che l'AI propone.
+- [ ] Ogni passo lavora per portarti contatti qualificati nella tua nicchia.
+- [ ] Tutto quello che serve per decidere dove investire tempo e budget.
+- [ ] Ogni mercato in cui l'AI non ti trova è un cliente che non ti conosce.
+- [ ] Se vendi ad altre aziende, i tuoi prossimi clienti stanno già chiedendo all'AI.
+- [ ] Meno tentativi, più tempo per i clienti che contano.
+
+### `src/content/it/pages/home.ts`
+
+- [ ] SCOVO individua… (meta description): "Visibilità sull'AI per piccole e medie imprese B2B: scopri come le AI vedono la tua azienda, quali concorrenti raccomandano e cosa fare."
+- [ ] Una lista corta di azioni, dalla più importante. Ogni azione indica il canale e una stima di impatto e impegno.
+- [ ] Vedi i quattro passi
+- [ ] 4 piattaforme AI (was "4 motori AI")
+- [ ] I concorrenti che l'AI nomina quando non nomina te.
+- [ ] Il tuo sito, elenchi e portali di settore, stampa di settore, recensioni, forum e LinkedIn. (sources line in "Cosa misuriamo")
+- [ ] La sintesi dei risultati e delle prime azioni da fare. (Executive Summary card)
+- [ ] Idee per i tuoi contenuti e un hashtag per ogni parola chiave.
+- [ ] Scegli il settore (name of the sector tabs, read by screen readers)
+- [ ] Visibilità per lingua
+- [ ] 5 canali di azione: Sito web, fonti esterne, LinkedIn e social, contenuti, reputazione. (number band)
+- [ ] Sai se l'AI fa il tuo nome, piattaforma per piattaforma. / Vedi i concorrenti che nomina al posto tuo.
+- [ ] `llms.txt` lines in `llms`
+
+### `src/content/it/sample.ts`
+
+- [ ] La parola chiave «lavorazione acciaio inox» non compare sul tuo sito: crea una pagina dedicata, con la risposta in alto.
+- [ ] Pubblica su LinkedIn una guida alla scelta del fornitore. (also a supplied funnel action)
+- [ ] 4 domande coperte, 1 instabile, 7 opportunità di visibilità
+- [ ] Per piattaforma · Misurazione precedente · Canale · Impatto · Impegno · Visibilità (label under the stage score donut)
+
+### `src/content/it/site.ts` (form)
+
+- [ ] Per esempio: 01234567890 oppure IT01234567890
+- [ ] Campo obbligatorio.
+- [ ] Inserisci un indirizzo email valido.
+- [ ] Inserisci un sito web valido, per esempio tuaazienda.it.
+- [ ] Partita IVA non valida: 11 cifre, oppure il prefisso del paese seguito dal numero.
+- [ ] Per inviare la richiesta accetta l'informativa sulla privacy.
+- [ ] SCOVO misura e consiglia le azioni: misura come la tua azienda compare nelle risposte di ChatGPT, Gemini, Perplexity e Claude e ti consiglia cosa fare. (site description)
+
+### `src/content/it/pages/measure.ts` (Metodologia)
+
+- [ ] Metodologia e KPI | SCOVO, and its meta description
+- [ ] Sono le principali piattaforme AI usate per cercare fornitori.
+- [ ] Menzione o raccomandazione? (both paragraphs, written for this site)
+- [ ] Fonti (20) premia quando l'AI usa le tue pagine come fonte a sostegno della risposta… ("come prova" changed: "prova" is reserved for the trial)
+- [ ] …è un punto di partenza, non una certezza statistica. (was "non una prova statistica", same reason)
+- [ ] Ti dice cosa fare, su quale canale e con quale impegno stimato. La decisione resta a te.
+- [ ] Le parole che trovi nei report, spiegate una per una. / Vai al glossario
+
+### `src/content/it/pages/glossary.ts` (written in Italian from David's English draft v2)
+
+- [ ] Every short text, long text and "Perché conta" (15 terms). Check especially: "Menzione o citazione, in una riga" (note at the top), "come fonte a sostegno" (Citazione, in place of "come prova"), and the terms "Assistente AI" and "Fase d'acquisto".
+
+### `src/content/it/plans.ts` (features page, published)
+
+- [ ] Cosa misura · La tua visibilità sulle principali piattaforme AI.
+- [ ] Cosa ricevi · Le azioni consigliate e i risultati nel tempo.
+- [ ] Lingue e prova · In quante lingue misuriamo e come iniziare.
+
+### `src/content/it/pages/about.ts` and `contact.ts`
+
+- [ ] SCOVO aiuta le piccole e medie imprese B2B a capire come compaiono nelle risposte delle AI, e cosa fare per farsi trovare da nuovi clienti.
+- [ ] È la nuova ricerca dei fornitori B2B. (replaces "È il Passaparola Digitale.")
+- [ ] Chi è titolare di un'azienda di solito non sa cosa risponde l'AI… SCOVO lo misura, lo spiega in parole semplici e consiglia le azioni.
+- [ ] I report sono scritti per il titolare e per chi segue marketing e vendite in azienda.
+- [ ] Both meta descriptions
+

@@ -1,0 +1,46 @@
+---
+// Glossary: alphabetical list. Each term shows its short description; a <details> ("Leggi di più") holds the long
+// description and "Perché conta". All text is in the HTML, so crawlers read it even when closed.
+import Layout from '../components/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Todo from '../components/Todo.astro';
+import { site, href, isPublished } from '../lib/pages';
+const { page } = Astro.props;
+const terms = [...page.terms].sort((a: any, b: any) => a.term.localeCompare(b.term, page.key === 'glossary' && site.locale === 'it' ? 'it' : 'en'));
+const slug = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const isTodo = (t: string) => t.startsWith('TODO');
+const setLd = {
+  '@type': 'DefinedTermSet',
+  '@id': `${site.domain}/${page.slug}#set`,
+  name: `${page.h1} SCOVO`,
+  hasDefinedTerm: terms.map((t: any) => ({ '@type': 'DefinedTerm', '@id': `${site.domain}/${page.slug}#${slug(t.term)}`, name: t.term, description: t.short, inDefinedTermSet: `${site.domain}/${page.slug}#set` })),
+};
+---
+<Layout page={page} jsonLd={[setLd]}>
+  <PageHero title={page.h1} lead={page.lead} crumb={page.navLabel} />
+  <section class="section-y bg-white">
+    <div class="container-x">
+      {page.note && <p class="mb-10 max-w-3xl rounded-lg border-l-4 border-orange bg-sand p-4 font-bold">{page.note}</p>}
+      <dl class="max-w-3xl divide-y divide-grey/50 border-y border-grey/50">
+        {terms.map((t: any) => (
+          <div id={slug(t.term)} class="py-6">
+            <dt class="h3 text-blue">{t.term}</dt>
+            <dd class="mt-2">
+              <p class="lead">{t.short}</p>
+              <details class="group mt-3">
+                <summary class="inline-flex min-h-11 items-center gap-1.5 font-bold text-blue underline underline-offset-4">{page.more}<Icon name="chevron" size={18} class="transition-transform group-open:rotate-180" /></summary>
+                <div class="mt-2 space-y-3">
+                  {isTodo(t.long) ? <Todo text={t.long} /> : <p>{t.long}</p>}
+                  <p class="font-bold">{page.why}</p>
+                  {isTodo(t.why) ? <Todo text={t.why} /> : <p class="!mt-1">{t.why}</p>}
+                </div>
+              </details>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {isPublished('measure') && <p class="mt-10"><a class="link inline-flex items-center gap-1.5 py-1 font-bold" href={href('measure')}>{site.locale === 'it' ? 'Metodologia e KPI' : 'Methodology and KPIs'}<Icon name="arrow" size={18} /></a></p>}
+    </div>
+  </section>
+</Layout>

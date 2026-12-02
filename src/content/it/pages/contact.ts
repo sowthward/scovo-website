@@ -8,7 +8,7 @@ const page = {
   navLabel: 'Contatti',
   meta: {
     title: 'Contatti | SCOVO',
-    description: "Scrivi a info@loscovo.it, parla con il fondatore o con l'Account Manager per l'Italia, o richiedi una demo di SCOVO.",
+    description: "Scrivi a info@loscovo.it, parla con Nicoletta Fava, Account Manager per l'Italia, o richiedi una demo di SCOVO.",
   },
   h1: 'Contatti',
   lead: 'Scrivici o richiedi una demo con il modulo qui sotto.',

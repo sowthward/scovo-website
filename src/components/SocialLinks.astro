@@ -6,7 +6,7 @@ interface Props { variant?: 'icons' | 'list'; class?: string; label?: string }
 const { variant = 'list', class: cls = '', label } = Astro.props;
 ---
 {variant === 'icons' ? (
-  <ul class:list={['flex items-center gap-2', cls]} aria-label={label}>
+  <ul class:list={['flex items-center gap-2', cls]} aria-label={label} data-social>
     {socials.map((s) => (
       <li>
         <a href={s.url} target="_blank" rel="noopener" aria-label={s.label} title={s.label}
@@ -17,7 +17,7 @@ const { variant = 'list', class: cls = '', label } = Astro.props;
     ))}
   </ul>
 ) : (
-  <ul class:list={['space-y-1', cls]} aria-label={label}>
+  <ul class:list={['space-y-1', cls]} aria-label={label} data-social>
     {socials.map((s) => (
       <li>
         <a href={s.url} target="_blank" rel="noopener" class="link inline-flex min-h-11 items-center gap-2.5">

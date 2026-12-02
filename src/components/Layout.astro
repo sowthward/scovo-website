@@ -4,7 +4,7 @@ import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.w
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import DemoForm from './DemoForm.astro';
-import { site, locale, absolute, otherLocaleUrl, getPage, socials, team } from '../lib/pages';
+import { site, locale, absolute, otherLocaleUrl, getPage, socials, team, people as shown } from '../lib/pages';
 import type { PageBase, PlansContent } from '../content/types';
 import { offers } from '../lib/plans';
 import { isPublished, href } from '../lib/pages';
@@ -30,7 +30,11 @@ const org = {
   url: `${site.domain}/`,
   email: site.email,
   sameAs: socials.map((s) => s.url),
-  founder: { '@id': `${site.domain}/#${team.founder}` },
+  // David Wadsworth is the founder on both sites (a fact, not a display choice). Where his Person item is not on the
+  // page (loscovo.it shows Nicoletta only), the founder is described inline.
+  founder: shown.some((p) => p.id === team.founder)
+    ? { '@id': `${site.domain}/#${team.founder}` }
+    : (({ name, linkedin }) => ({ '@type': 'Person', name, sameAs: [linkedin] }))(team.people.find((p) => p.id === team.founder)!),
   address: {
     '@type': 'PostalAddress',
     addressLocality: company.address.city,
@@ -39,7 +43,7 @@ const org = {
     ...(showStreet ? { streetAddress: company.address.street, postalCode: company.address.postcode } : {}),
   },
 };
-const people = team.people.map((p) => ({
+const people = shown.map((p) => ({
   '@type': 'Person',
   '@id': `${site.domain}/#${p.id}`,
   name: p.name,

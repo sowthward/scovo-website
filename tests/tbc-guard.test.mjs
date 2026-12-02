@@ -31,13 +31,14 @@ test('a published page with a TBC value throws', () => {
   assert.throws(() => assertNoTbc({ key: 'x', published: true, price: 'TBC' }), /TBC guard: page "x"/);
 });
 
-test('the normal build passes while the pricing and features pages are hidden', () => {
+test('the normal build passes: pricing hidden, features published with no TBC', () => {
   const res = build({});
   assert.equal(res.status, 0, res.output);
   assert.ok(res.built);
 });
 
-for (const key of ['pricing', 'features']) {
+// The features page is published since 2 Dec 2026 with every row filled in, so only pricing is forced here.
+for (const key of ['pricing']) {
   test(`the build fails when the ${key} page is published with TBC values`, () => {
     const res = build({ FORCE_PUBLISH: key });
     assert.notEqual(res.status, 0, 'the build should have failed');

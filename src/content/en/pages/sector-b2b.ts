@@ -34,9 +34,9 @@ const page = {
     title: 'What are the most common gaps?',
     lead: 'Typical examples, each with its action.',
     items: [
-      { gap: 'The areas you serve are not written down.', action: 'A page listing the areas and towns you work in.', tag: 'dev' },
-      { gap: 'The brands you stock are only in a PDF catalogue.', action: 'A list of brands on a website page.', tag: 'dev' },
-      { gap: 'You are missing from the local directories the AI cites.', action: 'Ask to be added to the directories cited in the answers.', tag: 'diy' },
+      { gap: 'The areas you serve are not written down.', action: 'A page listing the areas and towns you work in.', channel: 'site' },
+      { gap: 'The brands you stock are only in a PDF catalogue.', action: 'A list of brands on a website page.', channel: 'site' },
+      { gap: 'You are missing from the local directories the AI cites.', action: 'Ask to be added to the directories cited in the answers.', channel: 'external' },
     ],
   },
 } satisfies PageBase;

@@ -24,7 +24,7 @@ const page = {
       // The trial question lives here only (27 Nov).
       ...faq.pricing,
       { q: "Cos'è una misurazione?", a: 'In una misurazione facciamo 12 domande a 4 motori AI, tre volte ciascuna. In tutto leggiamo 144 risposte.' },
-      { q: 'Quali motori AI misurate?', a: 'ChatGPT, Gemini, Perplexity e Claude. Microsoft Copilot non è ancora misurato.' },
+      { q: 'Quali piattaforme AI misurate?', a: 'ChatGPT, Gemini, Perplexity e Claude.' },
     ],
   },
 } satisfies PageBase;

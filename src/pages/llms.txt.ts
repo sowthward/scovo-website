@@ -28,8 +28,9 @@ export const GET: APIRoute = () => {
           `${who.sectorsTitle}:`,
           ...who.cards.map((c: any) => {
             const url = isPublished(c.page) ? `${site.domain}${href(c.page)}` : `${site.domain}/#${who.id}`;
-            return `- [${c.title}](${url}): ${c.angle} ${who.questionLabel} "${c.question}"`;
+            return `- [${c.title}](${url}): ${c.covers}. ${who.questionLabel} "${c.question}"`;
           }),
+          who.note,
           '',
         ]
       : []),

@@ -1,10 +1,10 @@
 import type { TeamContent } from '../types';
 
-// The team, shown on Chi siamo, Contatti and the homepage strip, and in the JSON-LD.
+// The team (2 Dec 2026: one person per site, set per person). Shown on Chi siamo, Contatti and the homepage strip, and in the JSON-LD.
 // Photos: public/team/<id>.webp and public/team/<id>.jpg, 400 x 400. If a file is missing, set photo to '' to show initials.
 const team: TeamContent = {
   founder: 'david-wadsworth',
-  line: 'SCOVO nasce a Milano. Lo costruiscono product e marketing manager con esperienza nel settore industriale: conosciamo il modo in cui comprano le PMI B2B, perché è il nostro mondo.',
+  line: "SCOVO nasce a Milano, da chi ha lavorato nel marketing di prodotto per il settore industriale: conosciamo il modo in cui comprano le PMI B2B.",
   linkedinLabel: 'Profilo LinkedIn di {name}',
   people: [
     {
@@ -16,6 +16,7 @@ const team: TeamContent = {
       linkedin: 'https://www.linkedin.com/in/david-wadsworth-8102801a',
       photo: '/team/david-wadsworth',
       alt: 'David Wadsworth, fondatore di SCOVO',
+      showOn: ['en'],
     },
     {
       id: 'nicoletta-fava',
@@ -26,6 +27,7 @@ const team: TeamContent = {
       linkedin: 'https://www.linkedin.com/in/nicoletta-maria-fava/',
       photo: '/team/nicoletta-fava',
       alt: "Nicoletta Fava, Account Manager per l'Italia",
+      showOn: ['it'],
     },
   ],
 };

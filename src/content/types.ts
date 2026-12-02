@@ -64,7 +64,17 @@ export interface FormContent {
     sourceOptions: string[];
     message: string;
     optional: string;
+    /** Optional. Italian (11 digits) or EU format with a country prefix. */
+    vat: string;
+    vatHint: string;
+    /** Optional. Values are sent as written. */
+    role: string;
+    roleOptions: string[];
   };
+  /** "* campo obbligatorio" under the form title. */
+  requiredNote: string;
+  /** Messages shown next to a field that does not pass. */
+  errors: { required: string; email: string; website: string; vat: string; privacy: string };
   privacyBefore: string;
   privacyLink: string;
   privacyAfter: string;
@@ -82,12 +92,14 @@ export interface SiteContent {
   otherDomain: string;
   otherLocale: Locale;
   name: string;
-  /** What SCOVO is, in one line. Used in the hero label, the footer, the homepage title, JSON-LD and llms.txt. */
+  /** What SCOVO is, in one line. Shown under the header wordmark and in the footer; homepage title, JSON-LD and llms.txt. */
   descriptor: string;
   description: string;
   email: string;
   /** Label of every call to action (header, hero, footer, form). Change it here only. */
   ctaLabel: string;
+  /** Parent line, in the footer only (2 Dec 2026). The build fails if "ctrlpost" appears anywhere else. */
+  parent: { text: string; url: string };
   /** Data for search engines and AI readers. */
   seo: {
     /** Comma-separated keywords for the SoftwareApplication JSON-LD. "GEO" appears only here and in the glossary. */
@@ -153,68 +165,68 @@ export interface SiteContent {
   notFound: { title: string; text: string; back: string };
 }
 
-export type ActionTag = 'diy' | 'dev' | 'us';
+/** Channel of a recommended action (replaces the three action tags, 2 Dec 2026). */
+export type Channel = 'site' | 'external' | 'social' | 'content' | 'reputation';
+export type Level = 'high' | 'medium' | 'low';
 
-/** Invented sample company used by every product view on the site. Do not change the figures. */
+export interface SampleAction { text: string; channel: Channel; impact: Level; effort: Level }
+
+/** Illustrative example behind every product view. "La tua azienda", never a named company. */
 export interface SampleContent {
   disclaimer: string;
   company: string;
-  city: string;
   score: number;
+  /** Score at the previous measurement: a faint second mark on the gauge. */
+  previous: number;
+  change: string;
   max: number;
-  band: string;
   drivers: { label: string; value: number; max: number }[];
-  engines: { label: string; value: number | null }[];
-  stages: { label: string; value: number }[];
+  engines: { label: string; value: number }[];
   numbers: { label: string; value: string }[];
   keywords: { keyword: string; hashtag: string; score: number }[];
-  actions: { tag: ActionTag; text: string }[];
+  actions: SampleAction[];
   rivals: string[];
-  tags: Record<ActionTag, string>;
+  channels: Record<Channel, string>;
+  levels: Record<Level, string>;
   /** Score bands of the gauge, 0 to 100. */
   bands: { label: string; from: number; to: number }[];
-  /** Share of voice donut. Values add up to 100. The first item is "you" and is highlighted. */
+  /** Share-of-voice donut. Values add up to 100. The first item is "you" and is highlighted. */
   share: {
     title: string;
     centre: string;
     caption: string;
+    change: string;
     items: { label: string; value: number; colour: 'orange' | 'blue' | 'purple' | 'green' | 'grey' }[];
   };
-  /** Purchase funnel: one entry per stage. The four scores average to the sample score. */
+  /** Vertical purchase funnel. Stage values and actions are the same for every sector tab. */
   funnel: {
-    name: string;
-    buyer: string;
-    prompts: string[];
-    score: number;
-    voice: number;
-    action: { tag: ActionTag; text: string };
-  }[];
+    stages: { name: string; score: number; voice: number; action: SampleAction }[];
+    sectors: { id: string; name: string; items: { question: string; prompt: string }[] }[];
+  };
   labels: {
     scoreName: string;
     outOf: string;
     summary: string;
     drivers: string;
     engines: string;
-    stages: string;
     firstAction: string;
     actions: string;
     keywords: string;
     keyword: string;
     hashtag: string;
     score: string;
-    rivals: string;
-    notMeasured: string;
-    /** "Livello successivo" */
-    nextLevel: string;
-    /** Header of the band column in the hidden table */
     band: string;
-    /** "Valore" */
     value: string;
-    /** "Tu" / "Altri" in the stage donuts */
     you: string;
     others: string;
-    /** Short label under the stage score donut */
+    /** Label under each stage's score donut */
     stageScore: string;
+    previous: string;
+    channel: string;
+    impact: string;
+    effort: string;
+    /** "stima indicativa" */
+    estimate: string;
   };
 }
 
@@ -244,6 +256,8 @@ export interface Plan {
 
 export interface PlanRow {
   label: string;
+  /** false = kept in the file but not shown, until David confirms the row. Default true. */
+  published?: boolean;
   /** One cell per plan key. A missing cell is treated as 'TBC'. */
   cells: Record<string, Cell>;
 }
@@ -288,10 +302,12 @@ export interface Person {
   /** Path without extension: /team/<id>.webp and .jpg must both exist. Empty = initials. */
   photo: string;
   alt: string;
+  /** Sites on which the person is shown (2 Dec 2026: Nicoletta on loscovo.it, David on scovo.io). */
+  showOn: Locale[];
 }
 
 export interface TeamContent {
-  /** id of the founder, used for Organization.founder in JSON-LD. */
+  /** id of the founder, used for Organization.founder in JSON-LD on both sites. */
   founder: string;
   /** "SCOVO nasce a Milano…" */
   line: string;

@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { runChecks, isProductionBuild, visibleText, findCtrlpost, walk } from '../integrations/dist-checks.mjs';
+import { runChecks, isProductionBuild, visibleText, findCtrlpost, walk, withoutFooter } from '../integrations/dist-checks.mjs';
 
 const page = (body, { hidden = false, title = 'SCOVO' } = {}) =>
   `<!doctype html><html><head><title>${title}</title>${hidden ? '<meta name="robots" content="noindex, nofollow">' : ''}</head><body>${body}</body></html>`;
@@ -70,19 +70,30 @@ test('words that only contain the letters are not flagged', () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-test('"ctrlpost" in any built text file fails every build, in any letter case', () => {
-  const dir = fakeDist({ 'index.html': page('<p>SCOVO</p>'), 'llms.txt': '# SCOVO\nA CtrlPost product', '_astro/a.js': 'x', 'og.png': 'ctrlpost' });
-  assert.deepEqual(findCtrlpost(dir), ['llms.txt']);
+test('"ctrlpost" is allowed inside the page footer only; anywhere else fails every build, in any letter case', () => {
+  const dir = fakeDist({
+    'ok.html': page('<main>SCOVO</main><footer><a href="https://ctrlpost.io">un prodotto ctrlpost</a></footer>'),
+    'bad.html': page('<header>un prodotto CtrlPost</header><footer>ctrlpost</footer>'),
+    'llms.txt': '# SCOVO\nA ctrlpost product',
+    '_astro/a.js': 'x',
+    'og.png': 'ctrlpost',
+  });
+  assert.deepEqual(findCtrlpost(dir).sort(), ['bad.html', 'llms.txt']);
   assert.equal(runChecks(dir, {}).length, 1, 'fails preview builds too');
   rmSync(dir, { recursive: true, force: true });
 });
 
 for (const locale of ['it', 'en']) {
-  test(`the ${locale} preview build passes and no built file mentions ctrlpost`, () => {
+  test(`the ${locale} preview build passes, and ctrlpost appears only in the page footers`, () => {
     const res = build({}, locale);
     assert.equal(res.status, 0, res.output);
-    const hits = walk(res.out).filter((f) => !/\.(png|woff2?)$/.test(f) && /ctrlpost/i.test(readFileSync(f, 'utf8')));
+    const hits = walk(res.out)
+      .filter((f) => !/\.(png|jpe?g|webp|woff2?)$/.test(f))
+      .filter((f) => /ctrlpost/i.test(f.endsWith('.html') ? withoutFooter(readFileSync(f, 'utf8')) : readFileSync(f, 'utf8')));
     assert.deepEqual(hits, []);
+    const home = readFileSync(join(res.out, 'index.html'), 'utf8');
+    const footer = home.slice(home.indexOf('<footer'));
+    assert.match(footer, /<a href="https:\/\/ctrlpost\.io"[^>]*>(un prodotto ctrlpost|a ctrlpost product)<\/a>/, 'parent line with its link in the footer');
     rmSync(res.out, { recursive: true, force: true });
   });
 }

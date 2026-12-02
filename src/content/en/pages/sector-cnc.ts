@@ -34,10 +34,10 @@ const page = {
     title: 'What are the most common gaps?',
     lead: 'Typical examples, each with its action.',
     items: [
-      { gap: 'Certifications exist only as a PDF.', action: 'A website page with each certification written out in full.', tag: 'dev' },
-      { gap: 'The machine list is not described.', action: 'A page with machines, axes, maximum sizes and materials.', tag: 'dev' },
-      { gap: 'You are missing from the directories the AI cites.', action: 'Ask to be added to the supplier directories cited in the answers.', tag: 'diy' },
-      { gap: "Nobody answers buyers' questions on LinkedIn.", action: 'A post that answers a real question, for example how to choose a subcontractor.', tag: 'us' },
+      { gap: 'Certifications exist only as a PDF.', action: 'A website page with each certification written out in full.', channel: 'site' },
+      { gap: 'The machine list is not described.', action: 'A page with machines, axes, maximum sizes and materials.', channel: 'site' },
+      { gap: 'You are missing from the directories the AI cites.', action: 'Ask to be added to the supplier directories cited in the answers.', channel: 'external' },
+      { gap: "Nobody answers buyers' questions on LinkedIn.", action: 'A post that answers a real question, for example how to choose a subcontractor.', channel: 'social' },
     ],
   },
 } satisfies PageBase;

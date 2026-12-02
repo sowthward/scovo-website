@@ -1,41 +1,41 @@
 import type { PageBase } from '../../types';
 
-// The trust page. Plain statements a reader can check.
+// Methodology (was "How we measure"). The URL stays /how-we-measure; /methodology redirects here.
 const page = {
   key: 'measure',
   slug: 'how-we-measure',
   view: 'Measure',
   published: true,
-  navLabel: 'How we measure',
+  navLabel: 'Methodology',
   meta: {
-    title: 'How we measure: AI engines, questions and the SCOVO score',
+    title: 'Methodology and KPIs | SCOVO',
     description:
-      'Which AI engines we measure, how many questions we ask, how the SCOVO score is built and what SCOVO does not do. Statements you can check.',
+      'How SCOVO measures AI visibility: platforms, questions, the SCOVO Visibility Score and its weights, and how reliable a measurement is.',
   },
-  h1: 'How we measure',
+  h1: 'Methodology and KPIs',
   lead: 'Every number you see in SCOVO comes from answers you can read. This page explains how we collect them and how we work out the score.',
 
   blocks: [
     {
       id: 'motori',
-      q: 'Which AI engines do we measure?',
-      a: ['Four: ChatGPT, Gemini, Perplexity and Claude.', 'Microsoft Copilot is not measured yet.'],
+      q: 'Which AI platforms do we measure?',
+      a: ['Four: ChatGPT, Gemini, Perplexity and Claude.', 'They are the main AI platforms used to look for suppliers.'],
     },
     {
       id: 'domande',
       q: 'How many questions do we ask, and when?',
       a: [
-        'Each question is repeated three times on every engine.',
+        'Each question is repeated three times on every platform.',
         'How many questions and how many measurements depends on the plan. The dates of each measurement are shown in the report.',
       ],
     },
     {
       id: 'punteggio',
-      q: 'How is the SCOVO score built?',
+      q: 'How is the SCOVO Visibility Score built?',
       a: ['The score runs from 0 to 100. It is the sum of four parts, each with a maximum.'],
       // TODO: the four one-line descriptions were written for this site. Confirm against the report format.
       score: {
-        caption: 'The four parts of the SCOVO score',
+        caption: 'The four parts of the SCOVO Visibility Score',
         cols: ['Part', 'What it looks at', 'Maximum points'],
         rows: [
           ['Presence', 'How often the AI names you', '45'],
@@ -48,14 +48,39 @@ const page = {
       },
     },
     {
+      id: 'pesi',
+      q: 'Why these weights?',
+      a: [
+        'Presence counts most (45 points) because being named is the condition for everything else.',
+        "Sources (20) rewards AI using your pages as evidence: that is what brings visits and trust. Position (20) matters because the first names in a list are the ones a buyer contacts. Tone (15) tells a plain mention apart from a recommendation.",
+      ],
+    },
+    {
+      id: 'menzione',
+      q: 'Mention or recommendation?',
+      a: [
+        'A mention is when AI names your company. A recommendation is when it puts you forward as a good fit for the buyer\'s question.',
+        'The SCOVO Visibility Score takes both into account: Presence counts the mentions, while Position and Tone show how close you are to a recommendation.',
+      ],
+      link: { page: 'glossary', label: 'Read the definitions in the glossary' },
+    },
+    {
       id: 'stabile',
       q: 'When do we say something has changed?',
       a: ['Only when the score moves by 5 points or more.', 'Under 5 points we write "stable", not "better" or "worse".'],
     },
     {
+      id: 'affidabilita',
+      q: 'How reliable is a measurement?',
+      a: [
+        'AI answers change. That is why each question is put to every platform three times: it is a starting point, not statistical proof.',
+        'When a value changes after something you did, you see it; we cannot say for certain that your action caused it.',
+      ],
+    },
+    {
       id: 'limiti',
       q: 'What does SCOVO not do?',
-      a: ['In this phase SCOVO does not change your website.', 'It tells you what to do and who can do it. The decision stays with you.'],
+      a: ['In this phase SCOVO does not change your website.', 'It tells you what to do, on which channel and with how much estimated effort. The decision stays with you.'],
     },
     {
       id: 'fonti-dati',
@@ -69,21 +94,10 @@ const page = {
   keywordsTitle: 'What does a keyword look like in the dashboard?',
   keywordsLead: 'Each keyword has its hashtag and its own score, from 0 to 100.',
 
-  glossary: {
+  glossaryLink: {
     title: 'Glossary',
-    lead: 'The words you will find in the reports, each explained in one line.',
-    // TODO: definitions written for this site. Confirm against the report format.
-    items: [
-      ['Prompt', 'The question a person types into an AI.'],
-      ['Keyword', 'A term you want your company to be found for.'],
-      ['Hashtag', 'The keyword written with a hash sign, ready for your posts.'],
-      ['Citation', 'When the AI names your company in an answer.'],
-      ['Source', 'The website or page the AI takes a piece of information from.'],
-      ['Share of voice', 'The part of all citations that goes to you, out of every company named.'],
-      ['Blind spot', 'A question the AI answers without ever naming you.'],
-      // Supplied wording (27 Nov). "GEO" appears only here and in the JSON-LD keywords, never as a headline or a button.
-      ['GEO (Generative Engine Optimization)', 'The work of getting named and cited by AI assistants. SCOVO measures where you start and tells you what to do.'],
-    ],
+    lead: 'The words you will find in the reports, explained one by one.',
+    link: 'Go to the glossary',
   },
 } satisfies PageBase;
 

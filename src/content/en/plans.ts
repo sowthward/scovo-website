@@ -44,7 +44,7 @@ const plans: PlansContent = {
     title: 'What each plan includes',
     lead: 'The quantities in each plan, side by side.',
     rows: [
-      { label: 'AI engines', cells: all('4') },
+      { label: 'AI platforms', cells: all('4') },
       { label: 'Questions monitored', cells: {} },
       { label: 'Keywords', cells: {} },
       { label: 'How often we measure', cells: {} },
@@ -54,68 +54,34 @@ const plans: PlansContent = {
     ],
   },
 
-  // Do not add rows for anything that is not in the product. Engine names are plain text, no logos.
+  // Features page, published 2 Dec 2026 without prices. Every published row is filled in (TBC guard).
   featureGroups: [
     {
-      title: 'AI engines',
-      description: 'The engines we put the questions to.',
+      title: 'What it measures',
+      description: 'Your visibility on the main AI platforms.',
       rows: [
-        { label: 'ChatGPT', cells: all(true) },
-        { label: 'Gemini', cells: all(true) },
-        { label: 'Perplexity', cells: all(true) },
-        { label: 'Claude', cells: all(true) },
-        { label: 'Microsoft Copilot', cells: all('not measured yet') },
+        { label: 'AI platforms: ChatGPT, Gemini, Perplexity, Claude', cells: all(true) },
+        { label: 'SCOVO Visibility Score', cells: all(true) },
+        { label: 'Share of voice and competitors named by AI', cells: all(true) },
+        { label: 'Visibility and share of voice by buying stage', cells: all(true) },
+        { label: 'Sources cited by AI: your website, directories and sector portals, trade press, reviews, forums, LinkedIn', cells: all(true) },
       ],
     },
     {
-      title: 'Measurement',
-      description: 'How much we measure and how often.',
+      title: 'What you receive',
+      description: 'Recommended actions and results over time.',
       rows: [
-        { label: "Your customers' questions", cells: {} },
-        { label: 'Keywords', cells: {} },
-        { label: 'Repeats per question and engine', cells: {} },
-        { label: 'Measurements', cells: {} },
-        { label: 'Languages', cells: {} },
-        { label: 'Questions created automatically from your website', cells: {} },
-        { label: 'Comparison with the ChatGPT app', cells: {} },
+        { label: 'Content gaps and recommended actions, with channel, impact and effort', cells: all(true) },
+        { label: 'Executive summary', cells: all(true) },
+        { label: 'Tracking of results over time', cells: all(true) },
       ],
     },
     {
-      title: 'Dashboard',
-      description: 'The pages where you read the results.',
+      title: 'Languages and trial',
+      description: 'How many languages we measure in, and how to start.',
       rows: [
-        { label: 'Summary with verdict and SCOVO score', cells: {} },
-        { label: 'What to do: actions in order of priority', cells: {} },
-        { label: 'Keywords and hashtags', cells: {} },
-        { label: 'LinkedIn: who gets cited and what to write', cells: {} },
-        { label: 'Details: stages, competitors, sources', cells: {} },
-        { label: 'How we measure', cells: {} },
-      ],
-    },
-    {
-      title: 'Actions',
-      description: 'Who can take care of each recommended action.',
-      rows: [
-        { label: 'Do it yourself', cells: {} },
-        { label: 'Pass to your web developer', cells: {} },
-        { label: 'We can do it for you', cells: {} },
-      ],
-    },
-    {
-      title: 'Report',
-      description: 'What you receive after each measurement.',
-      rows: [
-        { label: 'Email with the verdict and the first action', cells: {} },
-        { label: 'One-page PDF', cells: {} },
-        { label: 'Before and after between two measurements', cells: {} },
-      ],
-    },
-    {
-      title: 'Support',
-      description: 'Who you can write to.',
-      rows: [
-        { label: 'Account manager in Italy', cells: {} },
-        { label: 'Email', cells: {} },
+        { label: 'Languages', cells: { starter: '1', professional: '5', enterprise: '5' } },
+        { label: '14-day free trial', cells: { starter: true, professional: false, enterprise: false } },
       ],
     },
   ],

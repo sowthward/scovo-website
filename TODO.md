@@ -2,7 +2,7 @@
 
 Every placeholder and TBC still open. Nothing here has been invented: where a fact was missing, the site shows a marker, leaves the element out, or keeps the page hidden.
 
-**Production builds enforce this list.** Since 26 Nov 2026 a build of the production branch (`main` on Cloudflare) fails if a published page shows "TODO" or "TBC" anywhere in its text. Preview builds still show them, so work in progress can be reviewed. To try a production build locally: `SCOVO_PRODUCTION=1 npm run build`. Today it fails on two pages only: Privacy and Cookie.
+**Production builds enforce this list.** Since 26 Nov 2026 a build of the production branch (`main` on Cloudflare) fails if a published page shows "TODO" or "TBC" anywhere in its text. Preview builds still show them, so work in progress can be reviewed. To try a production build locally: `SCOVO_PRODUCTION=1 npm run build`. Today it fails on two pages only: Privacy and Cookie (the glossary is complete since 2 Dec).
 
 ## Must be done before the first production deploy
 
@@ -91,6 +91,27 @@ Both are built, hidden, and cannot be published while a TBC remains (the build f
 | 36 | Scan frequency per plan | The FAQ says "depends on the plan"; numbers come with pricing |
 | 37 | Custom model selection on Enterprise | Left out of the FAQ until decided |
 | 38 | Five languages on Professional and Enterprise (FAQ answer 4) | Stated as supplied. It must hold at launch, because it is on a published page |
+
+## Decisions of 2 Dec 2026 (final change prompt v1.1)
+
+- **ctrlpost is back, in the footer only:** "un prodotto ctrlpost" with its link under the footer wordmark. The build now fails if "ctrlpost" appears anywhere outside a page footer (header, body, JSON-LD, `llms.txt`, scripts).
+- **Descriptor** "Visibilità sull'AI per piccole e medie imprese B2B" under the header wordmark; the label above the H1 is gone.
+- **Action tags are gone.** Every action shows a channel (Sito web, Fonti esterne, LinkedIn e social, Contenuti, Reputazione) and an impact/effort pair marked "stima indicativa". "Come funziona: chi fa che cosa?" is removed; the "Come funziona" menu item now points to the funnel.
+- **One person per site:** Nicoletta on loscovo.it, David on scovo.io (`showOn` in `team.ts`). David stays the founder in the JSON-LD on both.
+- **Features page published** without prices; pricing stays hidden. The trial check now excludes the features page, which carries the "Prova gratuita di 14 giorni" row.
+- **Glossary published** from draft v2.
+- **Renames:** Punteggio di visibilità SCOVO, the five new band names, Opportunità di visibilità, Executive Summary, Suggerimenti di contenuto e hashtag, Metodologia (URL unchanged; `/metodologia` redirects).
+
+### Open items from this prompt
+
+| # | Item | Where | Now |
+|---|---|---|---|
+| 39 | **Free tool pages** (robots.txt check, meta tag check, "Pronto per Bing?"). The four-steps cards link to them only once a page with that key exists and is published | `tools` in `percorso.steps`, `pages/home.ts` | Not built, so no tool links show |
+| 40 | **Sector page for "Servizi tecnici e professionali B2B"** (`sector-services`). The card and footer link go to the homepage section until it exists | `src/content/<locale>/pages/` | No page |
+| 41 | **Menu:** "Settori" dropdown (shown once a sector page is published) next to "Per chi è" | `nav` in `site.ts` | Hidden |
+| 42 | **H1 highlight.** "te o i tuoi concorrenti" is underlined in orange, not set in orange: orange text on Scientific Blue is 1.58:1, under the 3:1 large text needs | `src/views/Home.astro` | Underline |
+| 43 | **Footer reveal thresholds** moved to 1024 × 700, or 768 × 800 (the footer is taller since it holds the ctrlpost line and four sectors). Still off under 768 × 700 | `src/styles/global.css` | Done |
+| 44 | **English sector questions and prompts** were written for this site | `src/content/en/sample.ts` | Check with test customers |
 
 ## Switched off until there is real content
 
