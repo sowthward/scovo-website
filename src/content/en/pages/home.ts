@@ -21,6 +21,16 @@ const page = {
     sub: 'Find out how ChatGPT, Gemini, Perplexity and Claude see your company, which competitors they recommend, and what to do so new customers in your niche can find you.',
     cta: 'See your AI visibility',
     exampleLink: 'See an example report',
+    // Large visibility score in the hero (3 Dec 2026), replacing the small dashboard. Numbers come from sample.ts.
+    score: {
+      label: 'SCOVO Visibility Score',
+      band: 'Limited visibility',
+      delta: '+5 points since last measurement',
+      // 'white' (default): orange ▲, white bold text. 'orange': the whole line orange at 28 px bold (fails contrast on blue).
+      deltaStyle: 'white',
+      example: 'Illustrative example',
+      ariaLabel: 'Illustrative example. SCOVO Visibility Score: 23 out of 100, limited visibility, up 5 points since the last measurement.',
+    },
   },
 
   benefits: {
@@ -199,7 +209,7 @@ const page = {
       { icon: 'user', text: 'You are the owner, or one person in the company looks after marketing and sales.' },
       { icon: 'steps', text: 'You want more qualified leads in your niche, not just a number.' },
     ],
-    sectorsTitle: 'Sectors',
+    sectorsTitle: 'Industry sectors where SCOVO can help your visibility',
     questionLabel: 'A buyer asks:',
     link: 'Go to the sector',
     // TODO: English example questions were written for this site. Check with test customers.

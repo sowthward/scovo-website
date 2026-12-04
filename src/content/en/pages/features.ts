@@ -5,7 +5,7 @@ const page = {
   key: 'features',
   slug: 'features',
   view: 'Features',
-  published: true, // published 2 Dec 2026, without prices
+  published: false, // hidden again 3 Dec 2026 until it is ready; reachable by address, noindex
   navLabel: 'Features',
   meta: { title: 'Features | SCOVO', description: 'What each SCOVO plan includes, line by line: AI engines, measurement, dashboard, actions, report and support.' },
   h1: 'Features',

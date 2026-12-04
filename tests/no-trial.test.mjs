@@ -111,6 +111,6 @@ test('the hidden pricing page shows three plans and the trial as its own block',
   assert.match(html, /id="prova-14-giorni"[\s\S]*Prova SCOVO per 14 giorni[\s\S]*Su quale piano si attiva la prova:/);
   const features = readFileSync(join(builds.it, 'funzionalita.html'), 'utf8');
   assert.equal((features.match(/<th scope="col" data-col=/g) ?? []).length, 3, 'three plan columns');
-  assert.ok(!isHiddenPage(features), 'the features page is published');
+  assert.ok(isHiddenPage(features), 'the features page is hidden again (3 Dec 2026)');
   assert.doesNotMatch(features, /€|\/mese|\+ IVA/, 'no prices on the features page');
 });

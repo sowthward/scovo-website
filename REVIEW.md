@@ -496,3 +496,11 @@ Supplied wording is not listed: the descriptor, H1, support line, buttons, the f
 - [ ] I report sono scritti per il titolare e per chi segue marketing e vendite in azienda.
 - [ ] Both meta descriptions
 
+## Added 3 Dec 2026 (b): hero score, sectors heading
+
+Supplied wording is not listed: "Punteggio di visibilità SCOVO", "Visibilità limitata", "+5 punti dall'ultima misurazione", "Esempio illustrativo", "Settori in cui SCOVO può aiutare la tua visibilità".
+
+### `src/content/it/pages/home.ts`
+
+- [ ] Esempio illustrativo. Punteggio di visibilità SCOVO: 23 su 100, visibilità limitata, 5 punti in più dall'ultima misurazione. (read aloud by screen readers for the hero score)
+

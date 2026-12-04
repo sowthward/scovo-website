@@ -47,18 +47,23 @@ for (const loc of ['it', 'en']) {
     assert.deepEqual(hits, []);
   });
 
-  test(`${loc}: the features page and the glossary are published; pricing stays hidden`, () => {
+  test(`${loc}: the glossary is published; features (hidden again on 3 Dec) and pricing are hidden and unlinked`, () => {
     const [features, glossary, pricing] = loc === 'it' ? ['funzionalita', 'glossario', 'prezzi'] : ['features', 'glossary', 'pricing'];
     const fe = readFileSync(join(out[loc], `${features}.html`), 'utf8');
     const gl = readFileSync(join(out[loc], `${glossary}.html`), 'utf8');
-    assert.ok(!isHiddenPage(fe) && !isHiddenPage(gl));
+    assert.ok(isHiddenPage(fe) && !isHiddenPage(gl));
     assert.ok(isHiddenPage(readFileSync(join(out[loc], `${pricing}.html`), 'utf8')));
     const set = JSON.parse(gl.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find((n) => n['@type'] === 'DefinedTermSet');
     assert.equal(set.hasDefinedTerm.length, 15);
     assert.equal((gl.slice(gl.indexOf('<main')).match(/<details/g) ?? []).length, 15, 'one "read more" per term');
     assert.doesNotMatch(visibleText(gl), /TODO/, 'the glossary is complete');
     const home = readFileSync(join(out[loc], 'index.html'), 'utf8');
-    for (const label of loc === 'it' ? ['Funzionalità', 'Glossario'] : ['Features', 'Glossary']) assert.ok(home.slice(home.indexOf('<footer')).includes(`>${label}</a>`), `footer: ${label}`);
+    assert.ok(home.slice(home.indexOf('<footer')).includes(`>${loc === 'it' ? 'Glossario' : 'Glossary'}</a>`), 'footer: glossary');
+    for (const f of walk(out[loc]).filter((f) => f.endsWith('.html') || f.endsWith('.xml') || f.endsWith('.txt'))) {
+      const t = readFileSync(f, 'utf8');
+      if (f.endsWith('.html') && isHiddenPage(t)) continue;
+      assert.doesNotMatch(t, new RegExp(`href="/${features}"|/${features}\\b`), `${f} links to the hidden features page`);
+    }
   });
 
   test(`${loc}: the form marks the required fields and offers the optional VAT number and role`, () => {
@@ -78,5 +83,21 @@ for (const loc of ['it', 'en']) {
   test(`${loc}: the only dark band is the footer`, () => {
     const home = readFileSync(join(out[loc], 'index.html'), 'utf8');
     assert.doesNotMatch(home.slice(0, home.indexOf('<footer')), /class="[^"]*\b(bg-charcoal|bg-black)\b/);
+  });
+}
+
+for (const loc of ['it', 'en']) {
+  test(`${loc}: the hero shows the large score (orange arc to 23, +5 line) and no small dashboard`, () => {
+    const home = readFileSync(join(out[loc], 'index.html'), 'utf8');
+    const hero = home.slice(home.indexOf('<main'), home.indexOf('</section>', home.indexOf('<main')));
+    assert.match(hero, /<figure[^>]*role="img"[^>]*aria-label="[^"]*23[^"]*"/);
+    assert.match(hero, /stroke="var\(--color-orange\)"/);
+    assert.match(hero, loc === 'it' ? /\+5 punti dall'ultima misurazione|\+5 punti dall&#39;ultima misurazione/ : /\+5 points since last measurement/);
+    assert.doesNotMatch(hero, /<figcaption|Sintesi|Summary/, 'no small dashboard');
+  });
+
+  test(`${loc}: a visible heading sits above the four sectors`, () => {
+    const home = readFileSync(join(out[loc], 'index.html'), 'utf8');
+    assert.match(home, loc === 'it' ? /<h3 class="h3 mt-12">Settori in cui SCOVO può aiutare la tua visibilità<\/h3>/ : /<h3 class="h3 mt-12">Industry sectors where SCOVO can help your visibility<\/h3>/);
   });
 }

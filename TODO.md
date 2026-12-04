@@ -113,6 +113,14 @@ Both are built, hidden, and cannot be published while a TBC remains (the build f
 | 43 | **Footer reveal thresholds** moved to 1024 × 700, or 768 × 800 (the footer is taller since it holds the ctrlpost line and four sectors). Still off under 768 × 700 | `src/styles/global.css` | Done |
 | 44 | **English sector questions and prompts** were written for this site | `src/content/en/sample.ts` | Check with test customers |
 
+## 3 Dec 2026 (b): waiting for the sample dashboard file
+
+| # | Item | Now |
+|---|---|---|
+| 45 | **`index_2.html` (sample dashboard) not received.** Sections 2, 3 and 4 of the 3 Dec (b) prompt need it: the full dashboard under the hero (`#esempio`), the two card crops in "SCOVO misura e consiglia le azioni", the `/esempio` page, and removing the old "Come ti vede l'AI" section | The old section keeps `#esempio` so the hero link still lands somewhere |
+| 46 | **3 Dec tagline prompt (v1.1) not received** | Not applied |
+| 47 | Features page hidden again (3 Dec) | Hidden, unlinked, `noindex` |
+
 ## Switched off until there is real content
 
 | # | Item | Where |

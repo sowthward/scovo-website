@@ -7,7 +7,7 @@ import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Photo from '../components/Photo.astro';
-import MockSummary from '../components/mock/MockSummary.astro';
+import HeroScore from '../components/mock/HeroScore.astro';
 import MockScore from '../components/mock/MockScore.astro';
 import MockActions from '../components/mock/MockActions.astro';
 import ScoreGauge from '../components/mock/ScoreGauge.astro';
@@ -39,7 +39,7 @@ const q = (t: string) => `${site.labels.quotes[0]}${t}${site.labels.quotes[1]}`;
           <a href="#esempio" class="link inline-flex min-h-12 items-center gap-2 font-bold">{hero.exampleLink}<Icon name="arrow" size={20} class="rotate-90" /></a>
         </div>
       </div>
-      <MockSummary />
+      <HeroScore score={hero.score} />
     </div>
   </section>
 
@@ -236,8 +236,8 @@ const q = (t: string) => `${site.labels.quotes[0]}${t}${site.labels.quotes[1]}`;
         <li class="flex items-start gap-3"><span class="circle !h-11 !w-11 flex-none"><Icon name={p.icon} size={22} /></span><span class="pt-2 font-bold leading-snug">{p.text}</span></li>
       ))}
     </ul>
-    <h3 class="sr-only">{whoFor.sectorsTitle}</h3>
-    <ul class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+    <h3 class="h3 mt-12">{whoFor.sectorsTitle}</h3>
+    <ul class="mt-5 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
       {whoFor.cards.map((c: any) => (
         <Card as="li" class="flex flex-col">
           <span class="circle"><Icon name={c.icon} /></span>

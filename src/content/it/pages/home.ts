@@ -20,6 +20,16 @@ const page = {
     sub: 'Scopri come ChatGPT, Gemini, Perplexity e Claude vedono la tua azienda, quali concorrenti raccomandano e cosa fare per farti trovare da nuovi clienti nella tua nicchia.',
     cta: "Scopri la tua visibilità sull'AI",
     exampleLink: 'Guarda un esempio di report',
+    // Large visibility score in the hero (3 Dec 2026), replacing the small dashboard. Numbers come from sample.ts.
+    score: {
+      label: 'Punteggio di visibilità SCOVO',
+      band: 'Visibilità limitata',
+      delta: "+5 punti dall'ultima misurazione",
+      // 'white' (default): orange ▲, white bold text. 'orange': the whole line orange at 28 px bold (fails contrast on blue).
+      deltaStyle: 'white',
+      example: 'Esempio illustrativo',
+      ariaLabel: "Esempio illustrativo. Punteggio di visibilità SCOVO: 23 su 100, visibilità limitata, 5 punti in più dall'ultima misurazione.",
+    },
   },
 
   benefits: {
@@ -207,7 +217,7 @@ const page = {
       { icon: 'user', text: 'Sei il titolare, o in azienda c\'è una persona che segue marketing e vendite.' },
       { icon: 'steps', text: 'Vuoi più contatti qualificati nella tua nicchia, non solo un numero.' },
     ],
-    sectorsTitle: 'Settori',
+    sectorsTitle: 'Settori in cui SCOVO può aiutare la tua visibilità',
     questionLabel: 'Un cliente chiede:',
     link: 'Vai al settore',
     // A card links to its sector page only when that page is published.

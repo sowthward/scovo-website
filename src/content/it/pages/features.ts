@@ -5,7 +5,7 @@ const page = {
   key: 'features',
   slug: 'funzionalita',
   view: 'Features',
-  published: true, // published 2 Dec 2026, without prices
+  published: false, // hidden again 3 Dec 2026 until it is ready; reachable by address, noindex
   navLabel: 'Funzionalità',
   meta: { title: 'Funzionalità | SCOVO', description: 'Cosa include ogni piano SCOVO, voce per voce: motori AI, misurazione, dashboard, azioni, report e assistenza.' },
   h1: 'Funzionalità',
