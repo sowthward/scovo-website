@@ -9,9 +9,11 @@ const page = {
   published: true,
   navLabel: 'Home',
   meta: {
-    title: `SCOVO · ${site.descriptor}`,
+    title: `SCOVO · ${site.descriptorLong}`,
     // Starts with the descriptor. Under 160 characters (tests/no-trial.test.mjs).
-    description: `${site.descriptor}: scopri come le AI vedono la tua azienda, quali concorrenti raccomandano e cosa fare.`,
+    // og:description is the tagline followed by this text (Layout.astro).
+    ogLead: site.tagline,
+    description: `${site.descriptorLong}: scopri come le AI vedono la tua azienda, quali concorrenti raccomandano e cosa fare.`,
   },
 
   hero: {

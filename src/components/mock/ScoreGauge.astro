@@ -58,7 +58,8 @@ const md = size === 'md';
       {sample.drivers.map((d) => <Bar label={d.label} value={d.value} max={d.max} suffix={`/${d.max}`} />)}
     </div>
   )}
-  <table class="sr-only">
+  {/* Hidden table for screen readers. The wrapper is visually hidden: sr-only on a <table> does not shrink it. */}
+  <div class="sr-only"><table>
     <caption>{L.scoreName}</caption>
     <tbody>
       <tr><th scope="row">{L.scoreName}</th><td>{score} {L.outOf} {max}</td></tr>
@@ -67,5 +68,5 @@ const md = size === 'md';
       <tr><th scope="row">{change}</th><td></td></tr>
       {bands.map((b) => <tr><th scope="row">{L.band}</th><td>{b.label}: {b.from}–{b.to}</td></tr>)}
     </tbody>
-  </table>
+  </table></div>
 </div>

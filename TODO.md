@@ -118,8 +118,16 @@ Both are built, hidden, and cannot be published while a TBC remains (the build f
 | # | Item | Now |
 |---|---|---|
 | 45 | **`index_2.html` (sample dashboard) not received.** Sections 2, 3 and 4 of the 3 Dec (b) prompt need it: the full dashboard under the hero (`#esempio`), the two card crops in "SCOVO misura e consiglia le azioni", the `/esempio` page, and removing the old "Come ti vede l'AI" section | The old section keeps `#esempio` so the hero link still lands somewhere |
-| 46 | **3 Dec tagline prompt (v1.1) not received** | Not applied |
+| 46 | 3 Dec tagline prompt: received as v1.4 and applied (logo line, tagline, sign-off, four social links) | Done |
 | 47 | Features page hidden again (3 Dec) | Hidden, unlinked, `noindex` |
+
+## 3 Dec 2026: brand lines and social
+
+- **Logo line** "Visibilità sull'AI per PMI" / "AI visibility for B2B" under the header wordmark, one line from 320 px (11 px below 360 px, 12 px above). The long form stays in the homepage title, meta description, og:title and JSON-LD (`descriptorLong` in `site.ts`).
+- **Tagline** above the H1, in the footer, as the og:description lead-in, as the Organization `slogan` and in `llms.txt`. **Sign-off** in the demo band, the footer bottom row and the form email.
+- **The footer descriptor line was replaced by the tagline**; the logo line already runs under the wordmark in the header on every page.
+- **The form email** goes to info@loscovo.it / info@scovo.io only; there is no confirmation email to the person who fills in the form. The sign-off is in that email, above the contact details. A confirmation email to the requester would need the email service decision (item 3).
+- **Facebook username:** when the page qualifies, change its URL in `src/data/social.json`.
 
 ## Switched off until there is real content
 

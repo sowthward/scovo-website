@@ -6,7 +6,11 @@ const site: SiteContent = {
   otherDomain: 'https://scovo.io',
   otherLocale: 'en',
   name: 'SCOVO',
-  descriptor: "Visibilità sull'AI per piccole e medie imprese B2B",
+  // Decided by David, 3 Dec 2026. Each is one value: change it here only.
+  descriptor: "Visibilità sull'AI per PMI",
+  descriptorLong: "Visibilità sull'AI per piccole e medie imprese B2B",
+  tagline: "Misura come ti vede l'AI. Guida la risposta.",
+  signoff: 'Misura. Capisci. Agisci.',
   description:
     'SCOVO misura e consiglia le azioni: misura come la tua azienda compare nelle risposte di ChatGPT, Gemini, Perplexity e Claude e ti consiglia cosa fare.',
   email: 'info@loscovo.it',

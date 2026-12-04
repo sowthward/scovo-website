@@ -29,6 +29,7 @@ const org = {
   name: 'SCOVO',
   url: `${site.domain}/`,
   email: site.email,
+  slogan: site.tagline,
   sameAs: socials.map((s) => s.url),
   // David Wadsworth is the founder on both sites (a fact, not a display choice). Where his Person item is not on the
   // page (loscovo.it shows Nicoletta only), the founder is described inline.
@@ -63,8 +64,8 @@ const graph: object[] = [
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: 'AI visibility tracking',
     operatingSystem: 'Web',
-    // Starts with the descriptor.
-    description: `${site.descriptor}. ${site.description}`,
+    // Starts with the long form of the descriptor.
+    description: `${site.descriptorLong}. ${site.description}`,
     keywords: site.seo.keywords,
     audience: { '@type': 'BusinessAudience', audienceType: site.seo.audienceType },
     url: `${site.domain}/`,
@@ -107,7 +108,7 @@ const graph: object[] = [
     <meta property="og:site_name" content="SCOVO" />
     <meta property="og:locale" content={locale === 'it' ? 'it_IT' : 'en_GB'} />
     <meta property="og:title" content={page.meta.title} />
-    <meta property="og:description" content={page.meta.description} />
+    <meta property="og:description" content={page.meta.ogLead ? `${page.meta.ogLead} ${page.meta.description}` : page.meta.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={absolute('/og.png')} />
     <meta property="og:image:width" content="1200" />

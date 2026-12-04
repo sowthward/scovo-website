@@ -101,3 +101,13 @@ for (const loc of ['it', 'en']) {
     assert.match(home, loc === 'it' ? /<h3 class="h3 mt-12">Settori in cui SCOVO può aiutare la tua visibilità<\/h3>/ : /<h3 class="h3 mt-12">Industry sectors where SCOVO can help your visibility<\/h3>/);
   });
 }
+
+// 3 Dec 2026: no horizontal scroll on phones. Visually hidden tables must sit in a hidden wrapper, because
+// sr-only on a <table> does not shrink it (that pushed the homepage to 497 px wide from 27 Nov to 3 Dec).
+for (const loc of ['it', 'en']) {
+  test(`${loc}: every visually hidden table sits inside a visually hidden wrapper`, () => {
+    for (const f of walk(out[loc]).filter((f) => f.endsWith('.html'))) {
+      assert.doesNotMatch(readFileSync(f, 'utf8'), /<table[^>]*class="[^"]*\bsr-only\b/, f);
+    }
+  });
+}

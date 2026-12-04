@@ -10,9 +10,11 @@ const page = {
   published: true,
   navLabel: 'Home',
   meta: {
-    title: `SCOVO · ${site.descriptor}`,
+    title: `SCOVO · ${site.descriptorLong}`,
     // Starts with the descriptor. Under 160 characters (tests/no-trial.test.mjs).
-    description: `${site.descriptor}: see how AI assistants see your company, which competitors they recommend, and what to do about it.`,
+    // og:description is the tagline followed by this text (Layout.astro).
+    ogLead: site.tagline,
+    description: `${site.descriptorLong}: see how AI assistants see your company, which competitors they recommend, and what to do about it.`,
   },
 
   hero: {

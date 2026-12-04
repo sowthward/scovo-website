@@ -32,6 +32,8 @@ const q = (t: string) => `${site.labels.quotes[0]}${t}${site.labels.quotes[1]}`;
     <div class="container-x grid items-center gap-10 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
       <div>
         {/* The highlighted words are underlined in orange. Orange text on Scientific Blue is 1.5:1 and fails contrast. */}
+        {/* Tagline (3 Dec 2026), with the 40 x 3 px orange rule above it. */}
+        <p class="mb-5 text-[1.1875rem] font-bold leading-snug before:mb-3 before:block before:h-[3px] before:w-10 before:bg-orange before:content-['']">{site.tagline}</p>
         <h1 class="h1">{hero.h1[0]}<span class="underline decoration-orange decoration-[0.09em] underline-offset-[0.14em]">{hero.h1[1]}</span>{hero.h1[2]}</h1>
         <p class="lead mt-6 max-w-xl">{hero.sub}</p>
         <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">

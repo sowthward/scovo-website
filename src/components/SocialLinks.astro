@@ -11,7 +11,7 @@ const { variant = 'list', class: cls = '', label } = Astro.props;
       <li>
         <a href={s.url} target="_blank" rel="noopener" aria-label={s.label} title={s.label}
           class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-white hover:bg-white/10">
-          <Icon name={s.icon} />
+          <Icon name={s.icon} size={20} />
         </a>
       </li>
     ))}

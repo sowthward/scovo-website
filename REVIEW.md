@@ -504,3 +504,9 @@ Supplied wording is not listed: "Punteggio di visibilità SCOVO", "Visibilità l
 
 - [ ] Esempio illustrativo. Punteggio di visibilità SCOVO: 23 su 100, visibilità limitata, 5 punti in più dall'ultima misurazione. (read aloud by screen readers for the hero score)
 
+## Added 3 Dec 2026: logo line, tagline, sign-off, social links
+
+All Italian wording in this change was supplied by David: "Visibilità sull'AI per PMI", "Misura come ti vede l'AI. Guida la risposta.", "Misura. Capisci. Agisci.", "SCOVO su Facebook", "SCOVO su Instagram". Nothing new to review, except:
+
+- [ ] The tagline and the H1 now sit together at the top of the homepage: check they read well one after the other.
+

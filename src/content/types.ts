@@ -8,6 +8,8 @@ export type Tbc<T> = T | 'TBC';
 export interface Meta {
   title: string;
   description: string;
+  /** Optional lead-in for og:description (the homepage uses the tagline). */
+  ogLead?: string;
 }
 
 /** Every page file exports one of these. Extra fields are page-specific. */
@@ -92,8 +94,14 @@ export interface SiteContent {
   otherDomain: string;
   otherLocale: Locale;
   name: string;
-  /** What SCOVO is, in one line. Shown under the header wordmark and in the footer; homepage title, JSON-LD and llms.txt. */
+  /** Logo line: under the SCOVO wordmark in the header, one line at every width (3 Dec 2026). */
   descriptor: string;
+  /** Long form of the descriptor, for search engines and AI: homepage title, meta description, og:title, JSON-LD. */
+  descriptorLong: string;
+  /** Tagline: above the homepage H1, in the footer, og:description lead-in, Organization slogan, llms.txt. */
+  tagline: string;
+  /** Sign-off: last line of the demo band, footer bottom row, form email. */
+  signoff: string;
   description: string;
   email: string;
   /** Label of every call to action (header, hero, footer, form). Change it here only. */
