@@ -15,7 +15,8 @@ const isCurrent = (h?: string) => h === path;
         link's accessible name contains its visible text (WCAG 2.5.3). */}
     <div class="flex flex-none flex-col justify-center">
       <a href="/" aria-label={site.labels.homeLink} class="inline-flex text-blue no-underline"><Wordmark class="text-[1.625rem]" /></a>
-      <span class="mt-0.5 max-w-[10.5rem] text-[0.6875rem] leading-tight text-charcoal sm:max-w-[13rem]">{site.descriptor}</span>
+      {/* One line at every width from 320 px (3 Dec 2026): never wraps or truncates; smaller below 360 px. */}
+      <span class="mt-0.5 whitespace-nowrap text-[0.6875rem] leading-tight text-charcoal min-[360px]:text-[0.75rem]">{site.descriptor}</span>
     </div>
 
     <nav class="ml-4 hidden flex-1 xl:block" aria-label={site.labels.menu}>

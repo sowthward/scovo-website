@@ -32,7 +32,7 @@ const companyLine = c.showStreet && c.name && c.vat
         </a>
         {/* The parent line, in the footer only (2 Dec 2026). The build fails if "ctrlpost" appears anywhere else. */}
         <p class="text-base"><a href={site.parent.url} rel="noopener" class="inline-flex min-h-11 items-center text-white underline underline-offset-4 hover:decoration-orange hover:decoration-2">{site.parent.text}</a></p>
-        <p class="text-base text-white/85">{site.descriptor}</p>
+        <p class="text-base font-bold">{site.tagline}</p>
       </div>
       <div>
         <h2 class="text-base font-bold">{f.startTitle}</h2>
@@ -58,7 +58,7 @@ const companyLine = c.showStreet && c.name && c.vat
 
     <div class="mt-10 flex flex-col gap-4 border-t border-white/20 pt-6 text-sm md:flex-row md:items-center md:justify-between">
       <p class="text-white/80">
-        {site.footer.copyright}
+        <span class="font-bold text-white">{site.signoff}</span><span aria-hidden="true"> · </span>{site.footer.copyright}
         <span aria-hidden="true"> · </span>{location}
         {companyLine && <Fragment><span aria-hidden="true"> · </span>{companyLine}</Fragment>}
       </p>

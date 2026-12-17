@@ -60,6 +60,7 @@ test('a valid post sends one email to FORM_DESTINATION with reply-to set to the 
   assert.deepEqual(sent.to, ['info@loscovo.it']);
   assert.equal(sent.reply_to, 'mario@officinaesempio.it');
   assert.match(sent.subject, /^Richiesta demo SCOVO: Officina Esempio/);
+  assert.match(sent.text, /^Misura\. Capisci\. Agisci\.\n\nNome: /, 'sign-off above the contact details');
   fetchMock.mock.restore();
 });
 

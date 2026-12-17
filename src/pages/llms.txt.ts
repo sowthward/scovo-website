@@ -10,6 +10,8 @@ export const GET: APIRoute = () => {
   const lines = [
     `# ${site.name}`,
     '',
+    site.tagline,
+    '',
     site.seo.llmsIntro,
     '',
     `> ${site.description}`,

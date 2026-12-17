@@ -99,6 +99,8 @@ export interface OutgoingEmail {
 }
 
 export function buildEmail(data: TrialRequest, to: string, from: string, receivedAt = new Date()): OutgoingEmail {
+  // Sign-off (3 Dec 2026), above the contact details. Kept in step with `signoff` in src/content/<locale>/site.ts.
+  const signoff = data.locale === 'it' ? 'Misura. Capisci. Agisci.' : 'Measure. Understand. Act.';
   const it = data.locale === 'it';
   const none = it ? '(non indicato)' : '(not given)';
   const rows: [string, string][] = it
@@ -110,6 +112,7 @@ export function buildEmail(data: TrialRequest, to: string, from: string, receive
     replyTo: data.email,
     subject: `${it ? 'Richiesta demo SCOVO' : 'SCOVO demo request'}: ${data.company}`,
     text:
+      `${signoff}\n\n` +
       rows.map(([k, v]) => `${k}: ${v}`).join('\n') +
       `\n\n${it ? 'Privacy accettata' : 'Privacy notice accepted'}: ${it ? 'sì' : 'yes'}` +
       `\n${it ? 'Ricevuta' : 'Received'}: ${receivedAt.toISOString()}` +

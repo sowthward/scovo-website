@@ -62,10 +62,12 @@ for (const [loc, w] of Object.entries(L)) {
     assert.ok(!home.includes(`/team/${w.hidden}`), 'homepage: the other person is not shown');
   });
 
-  test(`${loc}: the gauge and the donut appear in the hero, the product card, #esempio and Metodologia`, () => {
+  test(`${loc}: the gauge and the donut appear in the product card, #esempio and Metodologia`, () => {
     const home = read(loc, 'index.html');
     const hero = home.slice(home.indexOf('<main'), home.indexOf('</section>', home.indexOf('<main')));
-    const views = [['hero', hero], ['cosa-fa', section(home, 'cosa-fa')], ['esempio', section(home, 'esempio')], ['measure', section(read(loc, `${w.measure}.html`), 'punteggio')]];
+    // The hero has its own large score since 3 Dec 2026 (tests/dec-02.test.mjs).
+    void hero;
+    const views = [['cosa-fa', section(home, 'cosa-fa')], ['esempio', section(home, 'esempio')], ['measure', section(read(loc, `${w.measure}.html`), 'punteggio')]];
     for (const [name, html] of views) {
       assert.ok(html.includes(`<caption>${w.score}</caption>`), `${name}: gauge table`);
       assert.ok(html.includes(`<caption>${w.share}</caption>`), `${name}: donut table`);

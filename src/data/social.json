@@ -4,13 +4,39 @@
     "name": "LinkedIn",
     "icon": "linkedin",
     "url": "https://www.linkedin.com/company/loscovo",
-    "label": { "it": "SCOVO su LinkedIn", "en": "SCOVO on LinkedIn" }
+    "label": {
+      "it": "SCOVO su LinkedIn",
+      "en": "SCOVO on LinkedIn"
+    }
+  },
+  {
+    "id": "facebook",
+    "name": "Facebook",
+    "icon": "facebook",
+    "url": "https://www.facebook.com/profile.php?id=61596954520110",
+    "label": {
+      "it": "SCOVO su Facebook",
+      "en": "SCOVO on Facebook"
+    }
+  },
+  {
+    "id": "instagram",
+    "name": "Instagram",
+    "icon": "instagram",
+    "url": "https://www.instagram.com/scovo.io/",
+    "label": {
+      "it": "SCOVO su Instagram",
+      "en": "SCOVO on Instagram"
+    }
   },
   {
     "id": "youtube",
     "name": "YouTube",
     "icon": "youtube",
     "url": "https://www.youtube.com/@loScovo",
-    "label": { "it": "SCOVO su YouTube", "en": "SCOVO on YouTube" }
+    "label": {
+      "it": "SCOVO su YouTube",
+      "en": "SCOVO on YouTube"
+    }
   }
 ]
